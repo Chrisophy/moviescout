@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="MovieScout – by IT('s) Possible">
 <meta property="og:description" content="Filme, Serien, Live-TV und Spiele in einer App, gemacht für die Fernbedienung. Download, Anleitung und Bilderbuch.">
-<meta property="og:image" content="https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg">
+<meta property="og:image" content="https://chrisophy.github.io/moviescout/entdecken-tv.jpg">
 <meta property="og:url" content="https://chrisophy.github.io/moviescout/">
 <meta name="theme-color" content="#0b3a8c">
 <style>
@@ -78,11 +78,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ico{font-size:24px;display:block}
 .box{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:16px 18px}
 .box p{color:var(--mut);margin-top:6px}
-.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
-.shot img{display:block;width:100%;height:auto}
 .vid{display:block;width:100%;background:#000;border-radius:12px;max-height:70vh}
+.gv{position:relative;background:#0b0f16;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;height:min(62vh,640px);overflow:hidden}
+.gv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.gn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border-radius:12px;background:rgba(10,18,34,.72);font-size:34px;line-height:1;z-index:2}
+.gn:hover,.gn:focus-visible{background:var(--acc)}
+.gp{left:8px}.gx{right:8px}
+.gc{text-align:center;margin:12px 0 10px;font-weight:700}
+.gt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gt button{width:60px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#0b0f16;padding:0}
+.gt button.on{border-color:var(--acc)}
+.gt img{width:100%;height:100%;object-fit:cover;display:block}
 .vlink{display:inline-block;margin-top:12px;color:#8fc0ff;text-decoration:underline;font-size:14px}
-.shotmiss{padding:30px;text-align:center;color:var(--mut)}
 #bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);display:flex;align-items:center;gap:2px;background:rgba(10,18,34,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12);z-index:1000}
 .bb{width:48px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none}
 .bb:hover,.bb:focus-visible,.bb.on{background:rgba(255,255,255,.16)}
@@ -119,7 +126,7 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <button class="ic" data-w="video"><span class="tile t-pink">▶</span>Video</button>
   <button class="ic" data-w="funk"><span class="tile t-teal">✨</span>Das kann MovieScout</button>
   <button class="ic" data-w="start"><span class="tile t-org">🚀</span>In 5 Schritten</button>
-  <button class="ic" data-w="shot"><span class="tile t-grn">📷</span>Screenshot</button>
+  <button class="ic" data-w="shot"><span class="tile t-grn">📷</span>Screenshots</button>
   <button class="ic" data-w="wichtig"><span class="tile t-yel">ℹ️</span>Wichtig</button>
  </nav>
 
@@ -180,9 +187,11 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   </div>
  </section>
 
- <section class="win" id="w-shot" data-t="📷|Screenshot">
+ <section class="win" id="w-shot" data-t="📷|Screenshots">
   <div class="wb">
-   <div class="shot"><img src="https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg" alt="Die Startseite von MovieScout" onerror="this.parentNode.innerHTML='<div class=&quot;shotmiss&quot;>Das Bild konnte nicht geladen werden.</div>'"></div>
+   <div class="gv"><button class="gn gp" id="gPrev" aria-label="Zurück">‹</button><img id="gImg" alt=""><button class="gn gx" id="gNext" aria-label="Weiter">›</button></div>
+   <div class="gc" id="gCap"></div>
+   <div class="gt" id="gThumbs"></div>
   </div>
  </section>
 
@@ -294,7 +303,7 @@ var items=[
  {t:'Video',s:'Kurz vorgestellt',i:'▶',c:'t-pink',w:'video'},
  {t:'Das kann MovieScout',s:'Alle Funktionen',i:'✨',c:'t-teal',w:'funk'},
  {t:'In 5 Schritten',s:'Schnellstart',i:'🚀',c:'t-org',w:'start'},
- {t:'Screenshot',s:'So sieht es aus',i:'📷',c:'t-grn',w:'shot'},
+ {t:'Screenshots',s:'So sieht es aus',i:'📷',c:'t-grn',w:'shot'},
  {t:'Wichtig',s:'Bitte lesen',i:'ℹ️',c:'t-yel',w:'wichtig'}
 ];
 items.forEach(function(it){
@@ -339,6 +348,26 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('pointerdown',function(e){
  if(start.classList.contains('open')&&!e.target.closest('#start')&&!e.target.closest('#bStart')&&!e.target.closest('#bSearch'))closeStart();
+});
+var GAL=[
+ {s:'./entdecken-tv.jpg',t:'Entdecken am Fernseher'},
+ {s:'./entdecken-handy.jpg',t:'Entdecken am Handy'},
+ {s:'./desktop.jpg',t:'Desktop-Look mit Startleiste'},
+ {s:'./fern.jpg',t:'Handy als Fernbedienung'},
+ {s:'https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg',t:'Startmenü'}
+];
+var gi=0,gImg=$('#gImg'),gCap=$('#gCap'),gTh=$('#gThumbs');
+GAL.forEach(function(g,i){var b=document.createElement('button');b.setAttribute('aria-label',g.t);var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=g.s;b.appendChild(im);b.onclick=function(){gShow(i)};gTh.appendChild(b)});
+function gShow(i){
+ gi=(i+GAL.length)%GAL.length;gImg.src=GAL[gi].s;gImg.alt=GAL[gi].t;gCap.textContent=GAL[gi].t+'  ('+(gi+1)+'/'+GAL.length+')';
+ $$('button',gTh).forEach(function(b,k){b.classList.toggle('on',k===gi)});
+}
+$('#gPrev').onclick=function(){gShow(gi-1)};$('#gNext').onclick=function(){gShow(gi+1)};
+gShow(0);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ if(!wins.shot.el.classList.contains('open')||order[order.length-1]!=='shot')return;
+ e.preventDefault();gShow(gi+(e.key==='ArrowRight'?1:-1));
 });
 function clock(){
  var d=new Date(),p=function(x){return x<10?'0'+x:x};
