@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieScout – Filme, Serien, Live-TV und Spiele für Fernseher und Handy</title>
+<meta name="description" content="MovieScout von IT('s) Possible: eine App für Filme, Serien, Live-TV und Spiele. Bedienbar mit Fernbedienung, Handy und Tablet. Download, Anleitung und Bilderbuch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MovieScout – by IT('s) Possible">
+<meta property="og:description" content="Filme, Serien, Live-TV und Spiele in einer App, gemacht für die Fernbedienung. Download, Anleitung und Bilderbuch.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg">
+<meta property="og:url" content="https://chrisophy.github.io/moviescout/">
+<meta name="theme-color" content="#1a1f26">
+<style>
+:root{--bg:#1a1f26;--bg2:#202630;--panel:#2f3745;--line:#3b4454;--ink:#fff;--mut:#9aa4b5;--acc:#ee2a55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+header{padding:22px 0}
+.brand{font-weight:800;font-size:26px;letter-spacing:.2px}
+.brand b{color:var(--acc)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:28px 0 44px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.lead{color:var(--mut);font-size:19px;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;border:2px solid var(--line);background:var(--panel);text-decoration:none;font-weight:700}
+.btn.main{background:var(--acc);border-color:var(--acc);font-size:19px;padding:16px 30px}
+.btn:hover,.btn:focus{outline:none;border-color:#fff;transform:translateY(-1px)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:auto}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin-bottom:6px}
+h2:after{content:"";display:block;width:46px;height:4px;background:var(--acc);margin-top:8px;border-radius:2px}
+.sub{color:var(--mut);margin:14px 0 22px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 64px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.ico{font-size:26px;display:block;margin-bottom:6px}
+.box{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:16px 20px}
+.box ul{margin:8px 0 0 20px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px;text-align:center}
+footer b{color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px}.btn.main{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">Movie<b>Scout</b></div></header>
 
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Filme, Serien, Live-TV und Spiele in einer App.</h1>
+  <p class="lead">Gemacht für die Fernbedienung, genauso einfach am Handy und Tablet. Du trägst deine eigenen Quellen ein, MovieScout macht daraus eine aufgeräumte Oberfläche.</p>
+  <div class="btns">
+   <a class="btn main" href="https://www.dropbox.com/scl/fi/flqxx37n848j51yonooso/MovieScout.apk?rlkey=0zcjslenfmhzvr7oq4imdkqaq&amp;st=bu2ef437&amp;dl=1">⬇ MovieScout laden (APK)</a>
+   <a class="btn" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Anleitung.pdf">📘 Anleitung</a>
+   <a class="btn" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Bilderbuch.pdf">🖼 Bilderbuch</a>
+  </div>
+  <p class="note">Läuft auf Android TV, Google TV, Fire TV, Handy und Tablet. Die neueste Version liegt immer unter dem Download-Knopf.</p>
+ </div>
+ <div class="shot"><img src="https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg" alt="Die Startseite von MovieScout" onerror="this.parentNode.style.display='none'"></div>
+</div>
+
+<section class="wrap" id="start">
+ <h2>In 5 Schritten loslegen</h2>
+ <p class="sub">Alles ausführlich mit Bildern steht in Anleitung und Bilderbuch.</p>
+ <ol class="steps">
+  <li><b>APK laden und installieren</b><span>Oben auf „MovieScout laden“ tippen, die Datei öffnen und die Installation erlauben.</span></li>
+  <li><b>App öffnen</b><span>Der Assistent führt durch die ersten Einstellungen.</span></li>
+  <li><b>Eigene Quellen eintragen</b><span>In den Einstellungen die Quellen hinzufügen, über den Knopf „Vorlage“ geht es am schnellsten.</span></li>
+  <li><b>Gadgets hinzufügen (freiwillig)</b><span>Kleine Zusatzfunktionen und Spiele, ebenfalls über „Vorlage“.</span></li>
+  <li><b>Film oder Serie suchen und abspielen</b><span>Suchen, Info öffnen, Abspielen drücken.</span></li>
+ </ol>
+</section>
+
+<section class="wrap" id="kann">
+ <h2>Das kann MovieScout</h2>
+ <p class="sub">Alles lässt sich mit der Fernbedienung erreichen und bedienen.</p>
+ <div class="grid">
+  <div class="card"><span class="ico">🎬</span><h3>Filme und Serien</h3><p>Suchen, stöbern, Info mit Bild, Beschreibung, Bewertung und Trailer.</p></div>
+  <div class="card"><span class="ico">📺</span><h3>Live-TV mit Programm</h3><p>Senderliste und TV-Programm als Zeitleiste, Erinnerungen an Sendungen, im Livebild zurückspulen.</p></div>
+  <div class="card"><span class="ico">🔊</span><h3>Ton und Untertitel</h3><p>Tonspur und Sprache wählen, Dolby und DTS, Untertitel an- und abschaltbar.</p></div>
+  <div class="card"><span class="ico">⭐</span><h3>Deine Listen</h3><p>Favoriten, Meine Liste, Verlauf, eigene Bewertungen und Kommentare. Fortsetzen an der letzten Stelle.</p></div>
+  <div class="card"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren. Gewaltfrei und für Kinder geeignet.</p></div>
+  <div class="card"><span class="ico">📱</span><h3>Handy dazu</h3><p>Das Handy als Fernbedienung und im WLAN mitschauen. Familienchat inklusive.</p></div>
+  <div class="card"><span class="ico">⬇</span><h3>Offline speichern</h3><p>Filme und Serien herunterladen und später ohne Netz ansehen.</p></div>
+  <div class="card"><span class="ico">🎨</span><h3>Dein Aussehen</h3><p>Farben, Leisten und Startseite so einstellen, wie du es magst.</p></div>
+  <div class="card"><span class="ico">🧩</span><h3>Erweiterbar</h3><p>Gadgets für Zusatzfunktionen, viele Kodi-Erweiterungen laufen mit.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="wichtig">
+ <h2>Wichtig</h2>
+ <div class="box" style="margin-top:18px">
+  <b>MovieScout enthält keine Sender, Streams, Listen, Filme oder Abos.</b>
+  <p style="color:var(--mut);margin-top:6px">Du trägst deine eigenen, legal bezogenen Quellen ein. Updates für MovieScout holt die App selbst.</p>
+ </div>
+</section>
+
+<section class="wrap" id="hilfe">
+ <h2>Fragen und Fehler</h2>
+ <div class="box" style="margin-top:18px">
+  <b>Bitte immer mit Angaben melden, sonst kann niemand helfen:</b>
+  <ul>
+   <li>Welches Gerät (z. B. Fire TV Stick, Google TV, Handy) und welche Android-Version</li>
+   <li>Welche MovieScout-Version (steht in den Einstellungen)</li>
+   <li>Was du gemacht hast, was du erwartet hast und was passiert ist</li>
+   <li>Wenn möglich ein Bild vom Bildschirm</li>
+  </ul>
+  <p style="color:var(--mut);margin-top:10px">Schau vorher kurz in die <a href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Anleitung.pdf">Anleitung</a>, dort steht die Antwort oft schon.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><b>MovieScout</b> by IT('s) Possible</div>
+</footer>
+</body>
+</html>
