@@ -148,7 +148,7 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
  <section class="win" id="w-video" data-t="▶|Video">
   <div class="wb">
    <video class="vid" id="vid" controls playsinline preload="none" src="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=1"></video>
-   <a class="vlink" href="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=1" target="_blank" rel="noopener">Video in neuem Tab öffnen</a>
+   <a class="vlink" href="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=0" target="_blank" rel="noopener">Video bei Dropbox ansehen</a>
   </div>
  </section>
 
@@ -281,6 +281,7 @@ function openW(id){
   tasks.appendChild(t);w.task=t;
  }
  front(id);
+ if(id==='video'){var vv=document.getElementById('vid');try{var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}}
  var f=$('.wx',w.el);if(f)f.focus({preventScroll:true});
 }
 function closeW(id){
