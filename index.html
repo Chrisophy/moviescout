@@ -373,7 +373,9 @@ var GAL=[
  {s:'./entdecken-handy.jpg',t:'Entdecken am Handy'},
  {s:'./desktop.jpg',t:'Desktop-Look mit Startleiste'},
  {s:'./fern.jpg',t:'Handy als Fernbedienung'},
- {s:'./desktop-looks.jpg',t:'Desktop-Looks: Klassik 95, Minze, Himbeere, Konsole'}
+ {s:'./desktop-looks.jpg',t:'Desktop-Looks: Klassik 95, Minze, Himbeere, Konsole'},
+ {s:'./MovieScout-hoch.jpg',t:'Startmenü am Handy (hochkant)'},
+ {s:'./MovieScout-quer.jpg',t:'Startmenü am Handy (quer)'}
 ];
 var gi=0,gImg=$('#gImg'),gCap=$('#gCap'),gTh=$('#gThumbs');
 GAL.forEach(function(g,i){var b=document.createElement('button');b.setAttribute('aria-label',g.t);var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=g.s;b.appendChild(im);b.onclick=function(){gShow(i)};gTh.appendChild(b)});
