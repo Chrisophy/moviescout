@@ -1,0 +1,1335 @@
+<!-- Kodi Web Remote 
+Copyright (c) 2026 zusatzmetall | Team IT('s) Possible. All rights reserved.
+Version 2026.10.23
+RECHTLICHER HINWEIS:
+Jegliche Haftung und Garantie für Schäden jeglicher Art ist ausgeschlossen. 
+Dieser Code ist das geistige Eigentum der Autoren.
+Das Modifizieren, Verändern, Umschreiben oder die unautorisierte 
+Weiterverbreitung des Codes ist strengstens untersagt.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kodi Web Remote</title>
+    <style>
+        :root {
+            --bg-grad-1: #0a0e17;
+            --bg-grad-2: #161f33;
+            --panel-bg: rgba(22, 31, 51, 0.75);
+            --panel-border: rgba(0, 229, 255, 0.25);
+            --accent: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --btn-grad-top: rgba(255, 255, 255, 0.12);
+            --btn-grad-bottom: rgba(255, 255, 255, 0.03);
+            --btn-border: rgba(255, 255, 255, 0.15);
+            --btn-text: #ffffff;
+            --text-sub: #a0aec0;
+            --card-bg: rgba(10, 15, 26, 0.6);
+            --dpad-btn-height: 58px;
+            --normal-btn-height: 44px;
+        }
+
+        /* Themes */
+        [data-theme="silver-metallic"] {
+            --bg-grad-1: #68707a;
+            --bg-grad-2: #adb5bd;
+            --panel-bg: rgba(220, 225, 230, 0.9);
+            --panel-border: rgba(255, 255, 255, 0.9);
+            --accent: #0056b3;
+            --accent-glow: rgba(0, 86, 179, 0.3);
+            --btn-grad-top: rgba(255, 255, 255, 0.7);
+            --btn-grad-bottom: rgba(180, 185, 190, 0.9);
+            --btn-border: rgba(140, 145, 150, 0.9);
+            --btn-text: #212529;
+            --text-sub: #495057;
+            --card-bg: rgba(240, 243, 246, 0.85);
+        }
+
+        [data-theme="classic-black"] {
+            --bg-grad-1: #000000;
+            --bg-grad-2: #1a1a1a;
+            --panel-bg: rgba(26, 26, 26, 0.9);
+            --panel-border: rgba(80, 80, 80, 0.5);
+            --accent: #ff9900;
+            --accent-glow: rgba(255, 153, 0, 0.4);
+            --btn-grad-top: rgba(70, 70, 70, 0.8);
+            --btn-grad-bottom: rgba(30, 30, 30, 0.9);
+            --btn-border: rgba(100, 100, 100, 0.4);
+            --btn-text: #ffffff;
+            --text-sub: #adb5bd;
+            --card-bg: rgba(15, 15, 15, 0.8);
+        }
+
+        [data-theme="classic-white"] {
+            --bg-grad-1: #e9ecef;
+            --bg-grad-2: #ced4da;
+            --panel-bg: rgba(248, 249, 250, 0.92);
+            --panel-border: rgba(206, 212, 218, 0.9);
+            --accent: #0d6efd;
+            --accent-glow: rgba(13, 110, 233, 0.3);
+            --btn-grad-top: rgba(255, 255, 255, 0.95);
+            --btn-grad-bottom: rgba(220, 224, 230, 0.95);
+            --btn-border: rgba(173, 181, 189, 0.8);
+            --btn-text: #212529;
+            --text-sub: #6c757d;
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="emerald"] {
+            --bg-grad-1: #041810;
+            --bg-grad-2: #0d3826;
+            --panel-bg: rgba(13, 56, 38, 0.75);
+            --panel-border: rgba(0, 230, 118, 0.3);
+            --accent: #00e676;
+            --accent-glow: rgba(0, 230, 118, 0.4);
+            --card-bg: rgba(4, 24, 16, 0.6);
+        }
+
+        [data-theme="sunset"] {
+            --bg-grad-1: #1a0b2e;
+            --bg-grad-2: #321147;
+            --panel-bg: rgba(50, 17, 71, 0.75);
+            --panel-border: rgba(255, 0, 128, 0.35);
+            --accent: #ff0080;
+            --accent-glow: rgba(255, 0, 128, 0.45);
+            --card-bg: rgba(26, 11, 46, 0.6);
+        }
+
+        [data-theme="midnight-gold"] {
+            --bg-grad-1: #12100e;
+            --bg-grad-2: #24201a;
+            --panel-bg: rgba(36, 32, 26, 0.75);
+            --panel-border: rgba(255, 215, 0, 0.3);
+            --accent: #ffd700;
+            --accent-glow: rgba(255, 215, 0, 0.4);
+            --card-bg: rgba(18, 16, 14, 0.6);
+        }
+
+        [data-theme="crimson"] {
+            --bg-grad-1: #1a080a;
+            --bg-grad-2: #360d13;
+            --panel-bg: rgba(54, 13, 19, 0.75);
+            --panel-border: rgba(255, 42, 85, 0.35);
+            --accent: #ff2a55;
+            --accent-glow: rgba(255, 42, 85, 0.45);
+            --card-bg: rgba(26, 8, 10, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top center, var(--bg-grad-2), var(--bg-grad-1));
+            background-attachment: fixed;
+            color: var(--btn-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+            padding: 8px;
+            transition: background 0.5s ease;
+        }
+
+        .header-row {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            padding: 0 4px;
+        }
+
+        h1 {
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .theme-select, .info-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--btn-text);
+            border: 1px solid var(--btn-border);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            outline: none;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+        }
+
+        .theme-select option {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .theme-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 6px var(--accent-glow);
+        }
+
+        .theme-select:hover, .info-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: var(--accent);
+        }
+
+        .ip-display {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .remote-container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .remote-container, .header-row, .ip-display { max-width: 580px; }
+        }
+
+        /* Landscape / Querformat */
+        @media (orientation: landscape) {
+            body {
+                padding: 2px;
+                justify-content: flex-start;
+            }
+            .header-row, .ip-display {
+                max-width: 99vw;
+            }
+            .header-row {
+                margin-bottom: 2px;
+                margin-top: 2px;
+            }
+            h1 {
+                font-size: 0.8rem;
+            }
+            .ip-display {
+                margin-bottom: 2px;
+                padding: 1px 4px;
+                font-size: 0.55rem;
+            }
+            .remote-container {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr 1fr;
+                grid-template-rows: auto auto auto auto;
+                grid-template-areas:
+                    "key key key"
+                    "dpad fav media"
+                    "dpad fav tools"
+                    "dpad cast zip";
+                gap: 3px;
+                padding: 4px;
+                max-width: 99vw;
+                height: auto;
+                max-height: calc(100vh - 30px);
+            }
+
+            .sec-keyboard  { grid-area: key; }
+            .sec-favorites { grid-area: fav; }
+            .sec-dpad      { grid-area: dpad; display: flex; flex-direction: column; justify-content: center; }
+            .sec-media     { grid-area: media; }
+            .sec-cast      { grid-area: cast; }
+            .sec-tools     { grid-area: tools; }
+            .sec-zip       { grid-area: zip; }
+
+            .btn-dpad-height {
+                min-height: 24px !important;
+                font-size: 0.7rem;
+            }
+            button {
+                min-height: 22px;
+                font-size: 0.68rem;
+            }
+            .section {
+                padding: 3px 5px;
+                gap: 2px;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 0.48rem;
+                margin-bottom: 0px;
+            }
+            .upload-label {
+                padding: 3px;
+                font-size: 0.6rem;
+            }
+            .keyboard-input {
+                padding: 3px 6px;
+                font-size: 0.7rem;
+            }
+            .grid-dpad {
+                gap: 2px;
+            }
+            .media-row {
+                gap: 2px;
+            }
+        }
+
+        .section {
+            background: var(--card-bg);
+            padding: 8px 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        button {
+            position: relative;
+            background: linear-gradient(180deg, var(--btn-grad-top) 0%, var(--btn-grad-bottom) 100%);
+            color: var(--btn-text);
+            border: 1px solid var(--btn-border);
+            min-height: var(--normal-btn-height);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: manipulation;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 9px 9px 0 0;
+            pointer-events: none;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow), 0 3px 10px rgba(0,0,0,0.4);
+            transform: translateY(-1px);
+        }
+
+        button:active, button.holding {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            transform: scale(0.96) translateY(1px);
+            box-shadow: 0 0 14px var(--accent), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            font-weight: 700;
+        }
+
+        button:active::before, button.holding::before {
+            opacity: 0;
+        }
+
+        .grid-dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .full-width { 
+            grid-column: span 3; 
+        }
+
+        .btn-dpad-height {
+            min-height: var(--dpad-btn-height) !important;
+            font-size: 1rem;
+        }
+
+        .keyboard-box {
+            display: flex;
+            gap: 6px;
+        }
+
+        .keyboard-input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+            backdrop-filter: blur(5px);
+            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .keyboard-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow), inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .send-btn {
+            background: linear-gradient(180deg, var(--accent) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border-color: var(--accent);
+            color: #000;
+            font-weight: 700;
+            padding: 0 14px;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .send-btn:hover {
+            filter: brightness(1.15);
+        }
+
+        .mic-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border-color: var(--btn-border);
+            color: var(--btn-text);
+            font-weight: 700;
+            padding: 0 12px;
+            font-size: 1.1rem;
+        }
+
+        .mic-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .media-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .section-title {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            margin-bottom: 0px;
+            font-weight: 600;
+        }
+
+        .file-upload-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-label {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border: 2px dashed var(--panel-border);
+            padding: 8px;
+            border-radius: 10px;
+            text-align: center;
+            color: var(--btn-text);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+        }
+
+        .upload-label:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .upload-label:active {
+            transform: scale(0.98);
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Dateimanager & Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: var(--panel-bg);
+            padding: 16px 20px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 20px var(--accent-glow);
+        }
+
+        .modal-content h2 { 
+            margin: 0; 
+            color: var(--accent); 
+            font-size: 1.1rem; 
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .modal-content p, .modal-content li { 
+            font-size: 0.8rem; 
+            color: var(--text-sub); 
+            line-height: 1.35; 
+        }
+
+        .modal-content ul { 
+            padding-left: 16px; 
+            margin: 2px 0; 
+        }
+
+        /* Dateiliste */
+        .uploads-list {
+            max-height: 40vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 4px;
+        }
+
+        .upload-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .upload-item span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 8px;
+            flex: 1;
+        }
+
+        .upload-item button {
+            min-height: 28px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .close-btn { 
+            background: var(--accent); 
+            color: #000;
+            padding: 10px; 
+            font-weight: 700; 
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 4px;
+        }
+    
+        /* Zwei Betriebsarten: Kodi (Standard) und MovieScout (Seite /remote, mit ?code=) */
+        body:not(.ms) .ms-only { display: none !important; }
+        body.ms .kodi-only { display: none !important; }
+        .ms-pair { gap: 6px; }
+        .ms-state-ok { color: var(--accent) !important; }
+</style>
+</head>
+<body>
+
+    <div class="header-row">
+        <h1><span id="appIcon">📺</span> <span id="appName">Kodi Remote</span></h1>
+        <div class="header-controls">
+            <select class="theme-select" id="themeSelect" onchange="changeTheme(this.value)">
+                <option value="cyber">🩵 Dark Cyber</option>
+                <option value="silver-metallic">🥈 Silver Metallic</option>
+                <option value="classic-black">🖤 Classic Black</option>
+                <option value="classic-white">🤍 Classic White</option>
+                <option value="emerald">💚 Emerald Gold</option>
+                <option value="sunset">💜 Sunset Glow</option>
+                <option value="midnight-gold">💛 Midnight Gold</option>
+                <option value="crimson">❤️ Neon Crimson</option>
+                <option value="random-rgb">🎲 Zufälliges RGB</option>
+            </select>
+            <button class="info-btn" onclick="toggleModal('infoModal', true)">ℹ️</button>
+        </div>
+    </div>
+
+    <div class="ip-display" id="ipInfo">Netzwerk-IP & Localhost werden ermittelt...</div>
+    <div class="keyboard-box ms-only ms-pair" id="msPair" hidden>
+        <input type="text" id="msCodeIn" class="keyboard-input" inputmode="numeric" maxlength="6" placeholder="Code vom Fernseher (6 Ziffern)" autocomplete="off">
+        <button class="send-btn" onclick="msPairNow()">Verbinden</button>
+    </div>
+
+    <div class="remote-container">
+        <div class="keyboard-box sec-keyboard">
+            <input type="text" id="keyboardInput" class="keyboard-input" placeholder="⌨️ Tippen oder Tastatur-Mikro nutzen..." autocomplete="off">
+            <button class="mic-btn" onclick="startDirectVoice()" title="Sprachbefehl starten">🎙️</button>
+            <button class="send-btn" onclick="sendFullText()">Senden</button>
+        </div>
+
+        <div class="section sec-favorites">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                <div class="section-title" style="margin-bottom: 0;">⭐ Eigene Favoriten (4 Buttons)</div>
+                <button onclick="openFavoritesConfig()" title="Favoriten konfigurieren" style="min-height: 24px; padding: 2px 8px; font-size: 0.7rem; border-radius: 6px;">⚙️ Anpassen</button>
+            </div>
+            <div class="media-row" id="favoritesGrid" style="grid-template-columns: repeat(4, 1fr);">
+            </div>
+        </div>
+
+        <div class="section sec-dpad">
+            <div class="grid-dpad">
+                <button onclick="sendCommand('back')">↩️ Zurück</button>
+                <button onclick="sendCommand('home')">🏠 Home</button>
+                <button onclick="sendCommand('contextmenu')">☰ Menü</button>
+                
+                <button class="full-width btn-dpad-height" onpointerdown="startHold(event, 'up')" onpointerup="stopHold()" onpointerleave="stopHold()">⬆️ Oben</button>
+                <button class="btn-dpad-height" onpointerdown="startHold(event, 'left')" onpointerup="stopHold()" onpointerleave="stopHold()">⬅️ Links</button>
+                <button onclick="sendCommand('select')">⭕ OK</button>
+                <button class="btn-dpad-height" onpointerdown="startHold(event, 'right')" onpointerup="stopHold()" onpointerleave="stopHold()">➡️ Rechts</button>
+                <button class="full-width btn-dpad-height" onpointerdown="startHold(event, 'down')" onpointerup="stopHold()" onpointerleave="stopHold()">⬇️ Unten</button>
+            </div>
+        </div>
+
+        <div class="section sec-media">
+            <div class="media-row">
+                <button onclick="sendCommand('playpause')">⏯️</button>
+                <button onclick="sendCommand('stop')">⏹️</button>
+                <button onclick="sendCommand('volumeup')">🔊</button>
+                <button onclick="sendCommand('volumedown')">🔉</button>
+            </div>
+            <div class="media-row ms-only" style="grid-template-columns: repeat(2, 1fr);">
+                <button onclick="sendCommand('seek-')" title="10 Sekunden zurück">⏪ 10 s</button>
+                <button onclick="sendCommand('seek+')" title="10 Sekunden vor">10 s ⏩</button>
+            </div>
+        </div>
+
+        <div class="section sec-tools ms-only">
+            <div class="section-title">MovieScout: Schnellzugriff</div>
+            <div class="media-row">
+                <button onclick="sendCommand('settings')" title="Einstellungen">⚙️</button>
+                <button onclick="sendCommand('info')" title="Info zum markierten Titel">ℹ️</button>
+                <button onclick="sendCommand('fullscreen')" title="Vollbild">🔲</button>
+                <button onclick="sendCommand('mute')" title="Stumm">🔇</button>
+            </div>
+        </div>
+
+        <div class="section sec-cast ms-only">
+            <div class="section-title">Bereiche öffnen</div>
+            <div class="media-row">
+                <button onclick="sendCommand('downloads')" title="Downloads">⬇️</button>
+                <button onclick="sendCommand('library')" title="Meine Bibliothek">📚</button>
+                <button onclick="sendCommand('discover')" title="Entdecken">🧭</button>
+                <button onclick="sendCommand('sources')" title="Quellen &amp; System">🔌</button>
+            </div>
+        </div>
+
+        <div class="section sec-cast kodi-only">
+            <div class="section-title">Medien an Kodi übertragen</div>
+            <div class="media-row" style="grid-template-columns: repeat(2, 1fr);">
+                <label class="upload-label">
+                    🎵 Musik<input type="file" class="file-input" accept="audio/*" onchange="uploadAndPlayMedia(this, 'audio')">
+                </label>
+                <label class="upload-label">
+                    🎬 Video<input type="file" class="file-input" accept="video/*" onchange="uploadAndPlayMedia(this, 'video')">
+                </label>
+            </div>
+            <div id="mediaStatus" style="font-size: 0.72rem; color: var(--text-sub); text-align: center; display: none;"></div>
+            
+            <button onclick="openFilesManager()" style="margin-top: 2px; width: 100%; min-height: 36px; font-size: 0.78rem;">
+                📂 Dateien verwalten & abspielen
+            </button>
+        </div>
+
+        <div class="section sec-tools kodi-only">
+            <div class="section-title">Schnellzugriff & Tools</div>
+            <div class="media-row">
+                <button onclick="sendCommand('filemanager')" title="Addon Dateimanager öffnen">📂 Addons</button>
+                <button onclick="sendCommand('settings')" title="Einstellungen">⚙️</button>
+                <button onclick="sendCommand('info')" title="Medien-Infos">ℹ️</button>
+                <button onclick="sendCommand('fullscreen')" title="Vollbild">🔲</button>
+            </div>
+        </div>
+
+        <div class="section sec-zip kodi-only">
+            <div class="section-title">Add-on direkt vom Handy installieren</div>
+            <div class="file-upload-box">
+                <label for="zipFileInput" class="upload-label" id="uploadStatusLabel">
+                    📦 Add-on ZIP auswählen & installieren
+                </label>
+                <input type="file" id="zipFileInput" class="file-input" accept=".zip" onchange="uploadZipFile()">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="favoritesModal">
+        <div class="modal-content">
+            <h2>⭐ 4 Favoriten-Buttons konfigurieren</h2>
+            <p>Wähle für jeden der 4 Buttons einen Namen und den gewünschten Befehl aus:</p>
+            
+            <div id="favoritesConfigList" style="display: flex; flex-direction: column; gap: 8px;">
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 6px;">
+                <button class="close-btn" style="flex: 1; background: var(--accent); color: #000;" onclick="saveFavoritesConfig()">Speichern</button>
+                <button class="close-btn" style="flex: 1; background: rgba(255,255,255,0.1); color: #fff;" onclick="toggleModal('favoritesModal', false)">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="filesModal">
+        <div class="modal-content">
+            <h2>📂 Heruntergeladene Dateien</h2>
+            <p>Wähle eine Datei zum Abspielen oder Löschen aus:</p>
+            <div id="uploadsList" class="uploads-list">
+                <span style="font-size: 0.8rem; color: var(--text-sub); font-style: italic;">Lade Dateien...</span>
+            </div>
+            <button class="close-btn" onclick="toggleModal('filesModal', false)">Schließen</button>
+        </div>
+    </div>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <h2>ℹ️ Hilfe & Ausführliche Anleitung</h2>
+            <div class="ms-only">
+                <p><strong>MovieScout-Fernbedienung:</strong> Am Fernseher in MovieScout „Fernbedienung“ öffnen (Einstellungen oder Kopfzeile). Dort stehen Adresse und ein 6-stelliger Code. Diese Seite im Handy-Browser öffnen und den Code eingeben, oder den fertigen Link vom Fernseher benutzen.</p>
+                <ul>
+                    <li><strong>D-Pad:</strong> Pfeile und OK steuern die Oberfläche, im Player spulen Links/Rechts, OK ist Pause.</li>
+                    <li><strong>Tippen:</strong> Der Text landet im aktiven Suchfeld, „Senden“ sucht.</li>
+                    <li><strong>Mikrofon:</strong> „Suche Titel“, „Öffne Einstellungen/Downloads/Favoriten“, „Pause“, „Lauter“, „Zurück“ – alles andere wird gesucht.</li>
+                    <li><strong>⭐-Buttons:</strong> Mit „Anpassen“ legst du die 4 Schnellbuttons selbst fest.</li>
+                    <li><strong>☰ Menü:</strong> wie lange OK drücken: Favoriten-Menü des markierten Titels.</li>
+                </ul>
+            </div>
+            <div class="kodi-only">
+            <p><strong>Server-Adressen:</strong><br><span id="modalIpText" style="color: var(--accent); font-weight: bold;">Lade...</span></p>
+            
+            <p><strong>⭐ Eigene Favoriten:</strong></p>
+            <ul>
+                <li>Klicke oben rechts im Favoriten-Bereich auf <strong>⚙️ Anpassen</strong>, um die 4 eigenen Lieblingsbefehle oder Add-on-Starts frei zu konfigurieren.</li>
+            </ul>
+
+            <p><strong>🕹️ Steuerung & D-Pad:</strong></p>
+            <ul>
+                <li><strong>Einzeltaste / Klick:</strong> Bewegt den Cursor exakt 1 Schritt in die jeweilige Richtung.</li>
+                <li><strong>Turbo-Scrollen:</strong> Halte eine D-Pad-Richtung gedrückt, um schneller durch Listen zu blättern.</li>
+            </ul>
+
+            <p><strong>🎙️ Sprachbefehle & Mikrofon:</strong></p>
+            <ul>
+                <li><strong>Im Netzwerk / Localhost:</strong> Nutze das Mikrofon direkt auf deiner Smartphone-Tastatur (Gboard / Samsung / Apple) im Eingabefeld, um Browser-Sperren zu umgehen!</li>
+                <li><em>"Öffne Wetter"</em>, <em>"Öffne Favoriten"</em>, <em>"Öffne Einstellungen"</em></li>
+                <li><em>"Suche Film [Titel]"</em>, <em>"Suche Serie [Titel]"</em>, <em>"Suche Person [Name]"</em></li>
+                <li><em>"Öffne [Add-on Name]"</em> (startet installierte Add-ons automatisch)</li>
+                <li>Standard-Befehle wie <em>"Pause"</em>, <em>"Stopp"</em>, <em>"Lauter"</em>, <em>"Leiser"</em>, <em>"Stumm"</em></li>
+            </ul>
+
+            <p><strong>🎨 Design & Themes:</strong></p>
+            <ul>
+                <li>Wähle oben rechts im Dropdown dein Lieblingstheme.</li>
+                <li><strong>🎲 Zufälliges RGB:</strong> Generiert bei jedem Klick dynamische Neon-Farbfilter!</li>
+            </ul>
+
+            <p><strong>📂 Medien & Add-ons übertragen:</strong></p>
+            <ul>
+                <li><strong>Musik / Video senden:</strong> Lade lokale Dateien direkt vom Smartphone hoch, sie werden sofort in Kodi abgespielt und im Download-Ordner gesichert.</li>
+                <li><strong>ZIP-Installation:</strong> Installiere Add-on-ZIP-Dateien direkt vom Handy aus.</li>
+            </ul>
+
+            </div>
+            <button class="close-btn" onclick="toggleModal('infoModal', false)">Schließen</button>
+        </div>
+    </div>
+
+    <script>
+        // Texte von außen (Dateinamen, eigene Namen) nie als HTML einsetzen
+        const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+        const defaultFavoritesKodi = [
+            { name: "⛅ Wetter", cmd: "builtin", query: "ActivateWindow(Weather)" },
+            { name: "⭐ Favoriten", cmd: "builtin", query: "ActivateWindow(Favourites)" },
+            { name: "🎵 Musik", cmd: "builtin", query: "ActivateWindow(Music)" },
+            { name: "⚙️ Setup", cmd: "builtin", query: "ActivateWindow(settings)" }
+        ];
+
+        const MS = /\/remote\/?$/.test(location.pathname) || new URLSearchParams(location.search).has('code');
+        if (MS) { document.body.classList.add('ms'); document.getElementById('appName').textContent = 'MovieScout Remote'; document.getElementById('appIcon').textContent = '🎬'; document.title = 'MovieScout Remote'; }
+        const FAVKEY = MS ? 'ms_remote_favorites' : 'kodi_remote_favorites';
+        const defaultFavoritesMs = [
+            { name: "🔍 Suche", cmd: "search", query: "" },
+            { name: "⭐ Favoriten", cmd: "favorites", query: "" },
+            { name: "🕘 Verlauf", cmd: "history", query: "" },
+            { name: "⚙️ Setup", cmd: "settings", query: "" }
+        ];
+        const defaultFavorites = MS ? defaultFavoritesMs : defaultFavoritesKodi;
+        function getStoredFavorites() {
+            try {
+                const stored = localStorage.getItem(FAVKEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+                }
+            } catch(e) {}
+            return defaultFavorites;
+        }
+
+        function renderFavorites() {
+            const favs = getStoredFavorites();
+            const grid = document.getElementById('favoritesGrid');
+            grid.innerHTML = '';
+            favs.forEach((fav, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = fav.name;
+                btn.title = fav.query || fav.cmd;
+                btn.onclick = () => executeFavorite(index);
+                grid.appendChild(btn);
+            });
+        }
+
+        function executeFavorite(index) {
+            const favs = getStoredFavorites();
+            const fav = favs[index];
+            if (!fav) return;
+
+            if (MS) { sendCommand(fav.cmd); return; }
+            if (fav.cmd === 'builtin') {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', '/action?cmd=builtin&query=' + encodeURIComponent(fav.query), true);
+                xhr.send();
+            } else {
+                sendCommand(fav.cmd);
+            }
+        }
+
+        const msCommandOptions = [
+            { label: "🔍 Suche", cmd: "search", query: "" },
+            { label: "🏠 Startseite", cmd: "home", query: "" },
+            { label: "⭐ Favoriten", cmd: "favorites", query: "" },
+            { label: "🕘 Zuletzt gesehen", cmd: "history", query: "" },
+            { label: "⬇️ Downloads", cmd: "downloads", query: "" },
+            { label: "📚 Meine Bibliothek", cmd: "library", query: "" },
+            { label: "🧭 Entdecken", cmd: "discover", query: "" },
+            { label: "💬 Familienchat", cmd: "chat", query: "" },
+            { label: "🔌 Quellen & Gadgets", cmd: "sources", query: "" },
+            { label: "⚙️ Einstellungen", cmd: "settings", query: "" },
+            { label: "🔲 Vollbild umschalten", cmd: "fullscreen", query: "" },
+            { label: "🔇 Ton Stumm / An", cmd: "mute", query: "" },
+            { label: "⏪ 10 Sekunden zurück", cmd: "seek-", query: "" },
+            { label: "⏩ 10 Sekunden vor", cmd: "seek+", query: "" },
+            { label: "⏹️ Wiedergabe beenden", cmd: "stop", query: "" },
+            { label: "ℹ️ Info zum markierten Titel", cmd: "info", query: "" }
+        ];
+        const kodiCommandOptionsKodi = [
+            { label: "⛅ Wetter öffnen", cmd: "builtin", query: "ActivateWindow(Weather)" },
+            { label: "⭐ Kodi Favoriten öffnen", cmd: "builtin", query: "ActivateWindow(Favourites)" },
+            { label: "⚙️ Einstellungen öffnen", cmd: "builtin", query: "ActivateWindow(settings)" },
+            { label: "🏠 Hauptmenü (Home)", cmd: "builtin", query: "ActivateWindow(Home)" },
+            { label: "🖼️ Bilder öffnen", cmd: "builtin", query: "ActivateWindow(Pictures)" },
+            { label: "🎵 Musik öffnen", cmd: "builtin", query: "ActivateWindow(Music)" },
+            { label: "🎬 Videos öffnen", cmd: "builtin", query: "ActivateWindow(Videos)" },
+            { label: "📂 Addon-Dateimanager", cmd: "builtin", query: 'ActivateWindow(10040,"addons://user/all",return)' },
+            { label: "🔲 Vollbild umschalten", cmd: "fullscreen", query: "" },
+            { label: "🔇 Ton Stumm / An", cmd: "mute", query: "" },
+            { label: "💬 Untertitel umschalten", cmd: "subtitles", query: "" },
+            { label: "🗣️ Audiospur wechseln", cmd: "audio", query: "" },
+            { label: "ℹ️ Medien-Info", cmd: "info", query: "" },
+            { label: "🔴 Kodi beenden (ShutDown)", cmd: "builtin", query: "ShutDown()" },
+            { label: "🔄 Kodi neustarten (Reboot)", cmd: "builtin", query: "Reboot()" }
+        ];
+
+        const kodiCommandOptions = MS ? msCommandOptions : kodiCommandOptionsKodi;
+
+        function openFavoritesConfig() {
+            const favs = getStoredFavorites();
+            const container = document.getElementById('favoritesConfigList');
+            container.innerHTML = '';
+
+            favs.forEach((fav, i) => {
+                let optionsHtml = '';
+                kodiCommandOptions.forEach(opt => {
+                    const isSelected = (opt.cmd === fav.cmd && opt.query === fav.query) ? 'selected' : '';
+                    optionsHtml += `<option value="${esc(opt.cmd)}___${encodeURIComponent(opt.query)}" ${isSelected}>${esc(opt.label)}</option>`;
+                });
+
+                const div = document.createElement('div');
+                div.style.cssText = "background: rgba(0,0,0,0.3); padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px;";
+                div.innerHTML = `
+                    <label style="font-size: 0.75rem; color: var(--accent); font-weight: bold;">Button ${i + 1} Name:</label>
+                    <input type="text" id="favName_${i}" class="keyboard-input" value="${esc(fav.name)}" style="padding: 6px 10px; font-size: 0.8rem;" autocomplete="off">
+                    <label style="font-size: 0.75rem; color: var(--text-sub); font-weight: bold; margin-top: 2px;">${MS ? 'MovieScout' : 'Kodi'} Befehl / Aktion:</label>
+                    <select id="favCmd_${i}" class="theme-select" style="width: 100%; padding: 6px 10px; border-radius: 8px; background: rgba(0,0,0,0.5);">
+                        ${optionsHtml}
+                    </select>
+                `;
+                container.appendChild(div);
+            });
+
+            toggleModal('favoritesModal', true);
+        }
+
+        function saveFavoritesConfig() {
+            const newFavs = [];
+            for (let i = 0; i < 4; i++) {
+                const nameInput = document.getElementById(`favName_${i}`).value.trim() || `Button ${i+1}`;
+                const selectEl = document.getElementById(`favCmd_${i}`);
+                const valParts = selectEl.value.split('___');
+                const cmd = valParts[0];
+                const query = decodeURIComponent(valParts[1] || '');
+
+                newFavs.push({ name: nameInput, cmd: cmd, query: query });
+            }
+
+            localStorage.setItem(FAVKEY, JSON.stringify(newFavs));
+            renderFavorites();
+            toggleModal('favoritesModal', false);
+        }
+
+        renderFavorites();
+
+        function applyRandomRgb() {
+            const body = document.body;
+            body.removeAttribute('data-theme');
+
+            const randomHue = Math.floor(Math.random() * 360);
+            const randomSaturate = Math.floor(Math.random() * 200) + 50;  
+            const randomBrightness = Math.floor(Math.random() * 120) + 40; 
+            const randomContrast = Math.floor(Math.random() * 100) + 70;   
+            const randomInvert = Math.floor(Math.random() * 101);          
+
+            const filterString = `hue-rotate(${randomHue}deg) saturate(${randomSaturate}%) brightness(${randomBrightness}%) contrast(${randomContrast}%) invert(${randomInvert}%)`;
+            
+            body.style.filter = filterString;
+            localStorage.setItem('kodi_remote_custom_filter', filterString);
+            localStorage.removeItem('kodi_remote_theme');
+        }
+
+        function changeTheme(themeName) {
+            if (themeName === 'random-rgb') {
+                applyRandomRgb();
+                localStorage.setItem('kodi_remote_theme', 'random-rgb');
+                return;
+            }
+
+            const body = document.body;
+            body.style.filter = 'none';
+            body.removeAttribute('data-theme');
+            localStorage.removeItem('kodi_remote_custom_filter');
+
+            if (themeName !== 'cyber') {
+                body.setAttribute('data-theme', themeName);
+            }
+            
+            localStorage.setItem('kodi_remote_theme', themeName);
+        }
+
+        const savedFilter = localStorage.getItem('kodi_remote_custom_filter');
+        const savedTheme = localStorage.getItem('kodi_remote_theme');
+
+        if (savedTheme === 'random-rgb' || savedFilter) {
+            if (savedTheme === 'random-rgb') {
+                document.getElementById('themeSelect').value = 'random-rgb';
+            }
+            if (savedFilter) {
+                document.body.style.filter = savedFilter;
+            }
+        } else if (savedTheme) {
+            document.getElementById('themeSelect').value = savedTheme;
+            changeTheme(savedTheme);
+        }
+
+        (MS ? Promise.resolve(null) : fetch('/get_ip').then(response => response.json()))
+            .then(data => {
+                if (!data) return;
+                const networkUrl = `http://${data.ip}:${data.port}`;
+                const localhostUrl = `http://localhost:${data.port}`;
+                const displayString = `${networkUrl} oder ${localhostUrl}`;
+                
+                document.getElementById('ipInfo').innerText = "Adresse: " + displayString;
+                document.getElementById('modalIpText').innerHTML = `${esc(networkUrl)}<br><span style="color: var(--text-sub);">${esc(localhostUrl)}</span>`;
+            })
+            .catch(() => {
+                const fallbackHost = window.location.host;
+                document.getElementById('ipInfo').innerText = "Adresse: http://" + fallbackHost;
+                document.getElementById('modalIpText').innerText = "http://" + fallbackHost;
+            });
+
+        function toggleModal(modalId, show) {
+            document.getElementById(modalId).style.display = show ? 'flex' : 'none';
+        }
+
+        function openFilesManager() {
+            toggleModal('filesModal', true);
+            loadUploadsList();
+        }
+
+        function loadUploadsList() {
+            fetch('/list_uploads')
+                .then(res => res.json())
+                .then(files => {
+                    const listContainer = document.getElementById('uploadsList');
+                    listContainer.innerHTML = '';
+                    if (files.length === 0) {
+                        listContainer.innerHTML = '<span style="font-size: 0.8rem; color: var(--text-sub); font-style: italic;">Keine Dateien im Download-Verzeichnis vorhanden</span>';
+                        return;
+                    }
+                    files.forEach(file => {
+                        const item = document.createElement('div');
+                        item.className = 'upload-item';
+                        item.innerHTML = `
+                            <span>${esc(file.name)}</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button data-act="play" style="background: var(--accent); color: #000; font-weight: bold;">▶ Abspielen</button>
+                                <button data-act="del" style="background: rgba(255,0,0,0.3); color: #fff;">❌</button>
+                            </div>
+                        `;
+                        item.querySelector('[data-act=play]').onclick = () => playUpload(file.name);
+                        item.querySelector('[data-act=del]').onclick = () => deleteUpload(file.name);
+                        listContainer.appendChild(item);
+                    });
+                })
+                .catch(() => {
+                    document.getElementById('uploadsList').innerHTML = '<span style="font-size: 0.8rem; color: var(--text-sub);">Fehler beim Laden der Dateiliste</span>';
+                });
+        }
+
+        function deleteUpload(fileName) {
+            if (!confirm(`Datei "${fileName}" wirklich löschen?`)) return;
+            fetch('/delete_upload?file=' + encodeURIComponent(fileName))
+                .then(res => res.text())
+                .then(result => {
+                    if (result === "DELETED") {
+                        loadUploadsList();
+                    } else {
+                        alert("Fehler beim Löschen.");
+                    }
+                });
+        }
+
+        function playUpload(fileName) {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', '/action?cmd=playfile&query=' + encodeURIComponent(fileName), true);
+            xhr.send();
+            toggleModal('filesModal', false);
+        }
+
+        function sendCommand(action) {
+            if (MS) { msSendCommand(action); return; }
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', '/action?cmd=' + action, true);
+            xhr.send();
+        }
+
+        let holdTimeout = null;
+        let holdInterval = null;
+
+        function startHold(event, action) {
+            event.preventDefault();
+            stopHold();
+            sendCommand(action);
+
+            holdTimeout = setTimeout(() => {
+                holdInterval = setInterval(() => {
+                    sendCommand(action);
+                }, 100);
+            }, 700);
+        }
+
+        function stopHold() {
+            if (holdTimeout) {
+                clearTimeout(holdTimeout);
+                holdTimeout = null;
+            }
+            if (holdInterval) {
+                clearInterval(holdInterval);
+                holdInterval = null;
+            }
+        }
+
+
+        /* ===== MovieScout-Betrieb: Verbindung per WebSocket (/ws/remote), Kopplung mit dem 6-stelligen Code am Fernseher ===== */
+        const msParams = new URLSearchParams(location.search);
+        let msCode = (msParams.get('code') || '').replace(/\D/g, '').slice(0, 6);
+        const msToken = msParams.get('token') || '';
+        let msWS = null, msPeer = false;
+        const MS_KEYS = { up: 'up', down: 'down', left: 'left', right: 'right', select: 'ok', back: 'back', home: 'home', playpause: 'playpause' };
+        function msStatus(text, ok) {
+            const el = document.getElementById('ipInfo');
+            el.textContent = text; el.classList.toggle('ms-state-ok', !!ok);
+        }
+        function msConnect() {
+            const pair = document.getElementById('msPair');
+            if (!msCode) { pair.hidden = false; msStatus('Code vom Fernseher eingeben (MovieScout → Fernbedienung)', false); return; }
+            pair.hidden = true;
+            msStatus('Verbinde …', false);
+            let ws;
+            try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/remote?code=' + encodeURIComponent(msCode) + '&role=phone' + (msToken ? '&token=' + encodeURIComponent(msToken) : '')); }
+            catch (e) { msStatus('Verbindung nicht möglich', false); return; }
+            msWS = ws; let opened = false;
+            ws.onopen = () => { opened = true; msStatus('Verbunden – warte auf Fernseher …', false); };
+            ws.onmessage = (ev) => {
+                let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+                if (m.type === 'peer') { msPeer = !!m.connected; msStatus(msPeer ? '✓ Mit dem Fernseher verbunden' : 'Fernseher getrennt', msPeer); }
+                else if (m.type === 'hello') { msPeer = !!m.paired; msStatus(msPeer ? '✓ Mit dem Fernseher verbunden' : 'Verbunden – warte auf Fernseher …', msPeer); }
+            };
+            ws.onclose = (ev) => {
+                msPeer = false; if (msWS === ws) msWS = null;
+                if (!opened && !(ev && [4400, 4401, 4404, 4429].includes(ev.code))) { msPollStart(); return; }   // kein WebSocket (z. B. Pydroid): HTTP-Abfrage
+                if (!opened || (ev && [4400, 4401, 4404, 4429].includes(ev.code))) {
+                    msCode = ''; pair.hidden = false;
+                    msStatus(ev && ev.code === 4429 ? 'Zu viele Versuche – bitte kurz warten' : 'Code unbekannt oder abgelaufen – am Fernseher neu öffnen', false);
+                    return;
+                }
+                msStatus('Getrennt – versuche erneut …', false); setTimeout(msConnect, 2000);
+            };
+            ws.onerror = () => {};
+        }
+        let msPoll = false;
+        function msQ(extra) { return 'code=' + encodeURIComponent(msCode) + '&role=phone' + (msToken ? '&token=' + encodeURIComponent(msToken) : '') + extra; }
+        async function msPollStart() {
+            if (msPoll) return; msPoll = true; msStatus('Verbinde …', false);
+            let fails = 0, firstPoll = true;
+            while (msPoll && msCode) {
+                try {
+                    const r = await fetch('/remote/poll?' + msQ('&wait=' + (firstPoll ? 0 : 20))); firstPoll = false;
+                    if (r.status === 404 || r.status === 400 || r.status === 429) {
+                        msPoll = false; msCode = ''; document.getElementById('msPair').hidden = false;
+                        msStatus(r.status === 429 ? 'Zu viele Versuche – bitte kurz warten' : 'Code unbekannt oder abgelaufen – am Fernseher neu öffnen', false); return;
+                    }
+                    const d = await r.json(); fails = 0;
+                    msPeer = !!d.peer; msStatus(msPeer ? '✓ Mit dem Fernseher verbunden' : 'Verbunden – warte auf Fernseher …', msPeer);
+                } catch (e) { if (++fails > 3) msStatus('Getrennt – versuche erneut …', false); await new Promise((ok) => setTimeout(ok, 1500)); }
+            }
+        }
+        function msSend(obj) {
+            try {
+                if (msWS && msWS.readyState === 1) { msWS.send(JSON.stringify(obj)); return true; }
+                if (msPoll && msCode) { fetch('/remote/send?' + msQ('&m=' + encodeURIComponent(JSON.stringify(obj)))).catch(() => {}); return true; }
+            } catch (e) {}
+            return false;
+        }
+        function msSendCommand(action) {
+            if (MS_KEYS[action]) msSend({ type: 'key', key: MS_KEYS[action] });
+            else msSend({ type: 'cmd', cmd: action === 'contextmenu' ? 'menu' : action });
+        }
+        function msSendText(val) {
+            if (!String(val).trim()) return;
+            msSend({ type: 'text', value: val });
+            setTimeout(() => msSend({ type: 'submit' }), 150);
+        }
+        function msPairNow() {
+            const v = document.getElementById('msCodeIn').value.replace(/\D/g, '').slice(0, 6);
+            if (v.length !== 6) { msStatus('Bitte den 6-stelligen Code eingeben', false); return; }
+            msCode = v; msConnect();
+        }
+        /* Sprache: bekannte Befehle ausführen, alles andere wird gesucht */
+        function msVoice(t) {
+            const x = String(t || '').trim().toLowerCase().replace(/[.!?]+$/, '');
+            const map = [
+                [/^(pause|weiter|play|abspielen|fortsetzen)$/, 'playpause'], [/^(stopp?|beenden|anhalten)$/, 'stop'],
+                [/^(lauter)$/, 'volumeup'], [/^(leiser)$/, 'volumedown'], [/^(stumm|ton aus|ton an)$/, 'mute'],
+                [/^(zurück|zurueck)$/, 'back'], [/^(start|startseite|home|hauptmenü)$/, 'home'],
+                [/^(vorspulen|10 sekunden vor)$/, 'seek+'], [/^(zurückspulen|10 sekunden zurück)$/, 'seek-'], [/^vollbild$/, 'fullscreen'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(die |den |das |meine )?(einstellungen|setup)$/, 'settings'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(die |den |das |meine )?(favoriten|merkliste|meine liste)$/, 'favorites'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(den |das |der |die )?(verlauf|zuletzt gesehen)$/, 'history'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(die |den |das |meine )?downloads?$/, 'downloads'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(die |den |das |meine )?(bibliothek)$/, 'library'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(den |das |die )?(entdecken)$/, 'discover'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(den |das |die )?(chat|familienchat)$/, 'chat'],
+                [/^(öffne|zeige|zeig|gehe zu|geh zu)?\s*(die |den |das )?(quellen|system|verwaltung)$/, 'sources']
+            ];
+            for (const [re, cmd] of map) if (re.test(x)) { sendCommand(cmd); return; }
+            const m = String(t).trim().match(/^(?:suche|such|finde)\s+(?:(?:nach|film|serie|person)\s+)*(.+)$/i);
+            msSendText(m ? m[1] : t);
+        }
+        if (MS) { msConnect(); document.getElementById('msCodeIn').addEventListener('keypress', (e) => { if (e.key === 'Enter') msPairNow(); }); }
+
+        const inputField = document.getElementById('keyboardInput');
+
+        function sendFullText() {
+            const val = inputField.value;
+            if (MS) { msSendText(val); inputField.value = ""; return; }
+            if (val.trim() !== "") {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', '/text?txt=' + encodeURIComponent(val), true);
+                xhr.send();
+                inputField.value = "";
+            }
+        }
+
+        inputField.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendFullText();
+            }
+        });
+
+        function uploadZipFile() {
+            const fileInput = document.getElementById('zipFileInput');
+            const statusLabel = document.getElementById('uploadStatusLabel');
+
+            if (fileInput.files.length === 0) return;
+
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('addon_file', file);
+
+            statusLabel.innerText = "⏳ Installiere " + file.name + "...";
+
+            fetch('/upload_addon', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    statusLabel.innerText = "✅ " + file.name + " erfolgreich installiert!";
+                    setTimeout(() => {
+                        statusLabel.innerText = "📦 Add-on ZIP auswählen & installieren";
+                    }, 4000);
+                } else {
+                    statusLabel.innerText = "❌ Fehler beim Installieren";
+                }
+            })
+            .catch(() => {
+                statusLabel.innerText = "❌ Fehler beim Hochladen";
+            });
+        }
+
+        function uploadAndPlayMedia(input, mediaType) {
+            if (input.files.length === 0) return;
+            const file = input.files[0];
+            const formData = new FormData();
+            formData.append('media_file', file);
+            formData.append('type', mediaType);
+
+            const statusEl = document.getElementById('mediaStatus');
+            statusEl.style.display = 'block';
+            statusEl.innerText = `⏳ Übertrage ${file.name} an Kodi...`;
+
+            fetch('/upload_media', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    statusEl.innerText = `✅ ${file.name} erfolgreich übertragen!`;
+                } else {
+                    statusEl.innerText = `❌ Fehler beim Übertragen von ${file.name}`;
+                }
+            })
+            .catch(() => {
+                statusEl.innerText = "❌ Netzwerkfehler beim Hochladen";
+            });
+        }
+
+        function startDirectVoice() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                inputField.focus();
+                inputField.placeholder = "🎙️ Nutze das Mikrofon deiner Handytastatur!";
+                return;
+            }
+
+            try {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'de-DE';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                inputField.placeholder = "🎙️ Höre zu...";
+
+                recognition.onresult = function(event) {
+                    const speechResult = event.results[0][0].transcript;
+                    inputField.value = speechResult;
+                    if (MS) { msVoice(speechResult); inputField.value = ""; inputField.placeholder = "⌨️ Tippen oder Tastatur-Mikro nutzen..."; return; }
+                    
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('GET', '/text?txt=' + encodeURIComponent(speechResult), true);
+                    xhr.send();
+                    
+                    inputField.placeholder = "⌨️ Tippen oder Tastatur-Mikro nutzen...";
+                };
+
+                recognition.onerror = function(event) {
+                    inputField.focus();
+                    inputField.placeholder = "🎙️ Tipp: Nutze das Tastatur-Mikrofon!";
+                };
+
+                recognition.onend = function() {
+                    if (inputField.placeholder === "🎙️ Höre zu...") {
+                        inputField.placeholder = "⌨️ Tippen oder Tastatur-Mikro nutzen...";
+                    }
+                };
+
+                recognition.start();
+            } catch (e) {
+                inputField.focus();
+                inputField.placeholder = "🎙️ Nutze das Mikrofon deiner Handytastatur!";
+            }
+        }
+    </script>
+</body>
+</html>
+<!-- Kodi Web Remote 
+Copyright (c) 2026 zusatzmetall | Team IT('s) Possible. All rights reserved.
+Version 2026.10.23
+RECHTLICHER HINWEIS:
+Jegliche Haftung und Garantie für Schäden jeglicher Art ist ausgeschlossen. 
+Dieser Code ist das geistige Eigentum der Autoren.
+Das Modifizieren, Verändern, Umschreiben oder die unautorisierte 
+Weiterverbreitung des Codes ist strengstens untersagt.
+-->

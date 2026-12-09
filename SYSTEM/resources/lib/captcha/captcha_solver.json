@@ -1,0 +1,6 @@
+{
+  "provider": "2captcha",
+  "keys": {
+    "2captcha": "HIER_DEIN_2CAPTCHA_API_KEY"
+  }
+}
