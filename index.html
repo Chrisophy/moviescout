@@ -79,6 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .box{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:16px 18px}
 .box p{color:var(--mut);margin-top:6px}
 .vid{display:block;width:100%;background:#000;border-radius:12px;max-height:70vh}
+.gh{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .gv{position:relative;background:#0b0f16;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;height:min(62vh,640px);overflow:hidden}
 .gv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .gn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border-radius:12px;background:rgba(10,18,34,.72);font-size:34px;line-height:1;z-index:2}
@@ -135,7 +136,7 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <div class="tag">Filme, Serien, Live-TV und Spiele in einer App.</div>
   <a class="dl" href="https://www.dropbox.com/scl/fi/flqxx37n848j51yonooso/MovieScout.apk?rlkey=0zcjslenfmhzvr7oq4imdkqaq&amp;st=bu2ef437&amp;dl=1">⬇ MovieScout laden (APK)</a>
   <div style="margin-top:14px"><button class="vbtn" data-w="video">▶ Video ansehen</button></div>
-  <div class="note">Läuft auf Android TV, Google TV, Fire TV, Handy und Tablet.<br>M3U, Stalker und viele Kodi-Addons laufen direkt mit.<br>Enthält keine Sender, Streams oder Inhalte.</div>
+  <div class="note">Läuft auf Android TV, Google TV, Fire TV, Handy und Tablet.<br>M3U, Stalker, Scraper und viele Kodi-Addons laufen direkt mit.<br>Enthält keine Sender, Streams oder Inhalte.</div>
  </div>
 
  <footer class="foot">
@@ -156,19 +157,32 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <div class="wb">
    <h2>Das kann MovieScout</h2>
    <p class="sub">Alles lässt sich mit der Fernbedienung erreichen und bedienen. Rot umrandet: Das macht MovieScout besonders.</p>
+   <div class="gh">Schauen</div>
    <div class="grid">
     <div class="card"><span class="ico">🎬</span><h3>Filme, Serien, Ton</h3><p>Suchen, stöbern, Info mit Bild, Bewertung und Trailer. Tonspur wählen (Dolby, DTS), Untertitel an- und abschaltbar.</p></div>
     <div class="card"><span class="ico">📺</span><h3>Live-TV mit Programm</h3><p>Senderliste und TV-Programm als Zeitleiste, Erinnerungen an Sendungen, im Livebild zurückspulen.</p></div>
-    <div class="card hl"><span class="ico">📡</span><h3>M3U und Stalker</h3><p>Live-TV aus eigenen M3U/IPTV-Listen und Stalker-Portalen (Stalker Pro), mit Senderliste und Programm. Du trägst deine eigenen Zugänge ein.</p></div>
     <div class="card"><span class="ico">⭐</span><h3>Deine Listen</h3><p>Favoriten, Meine Liste, Verlauf, eigene Bewertungen und Kommentare. Fortsetzen an der letzten Stelle.</p></div>
-    <div class="card hl"><span class="ico">💬</span><h3>Familienchat</h3><p>Ein Chat für alle Geräte im Haus. Tipps, Filme und Links gehen direkt an die Familie, neue Nachrichten melden sich sofort.</p></div>
-    <div class="card hl"><span class="ico">🏠</span><h3>App oder Startbildschirm</h3><p>Du entscheidest: nur als App nutzen oder als Startbildschirm. Dann öffnet die Home-Taste MovieScout, auch auf Google TV.</p></div>
-    <div class="card hl"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren. Gewaltfrei und für Kinder geeignet.</p></div>
-    <div class="card hl"><span class="ico">📱</span><h3>Handy dazu</h3><p>Das Handy als Fernbedienung, als Controller beim Spielen und zum Mitschauen im WLAN.</p></div>
-    <div class="card hl"><span class="ico">🧩</span><h3>Gadgets</h3><p>Kleine Zusatzfunktionen und Spiele, die du dazuholst, ohne die App neu zu installieren.</p></div>
-    <div class="card hl"><span class="ico">📦</span><h3>Kodi-Addons</h3><p>Kodi-Addons und Repositories direkt in MovieScout installieren und nutzen. Fehlende Bausteine lädt MovieScout nach, eine Prüfung zeigt vorher, ob ein Addon läuft. Addons werden auch mitgesichert.</p></div>
+    <div class="card"><span class="ico">🧭</span><h3>Entdecken und Trakt</h3><p>Neu im Kino, am beliebtesten, am besten bewertet. Mit eigenem Trakt-Konto auch Merkliste und Verlauf.</p></div>
     <div class="card"><span class="ico">🎵</span><h3>Mediaplayer, Offline, Sicherung</h3><p>Musik, Videos und Bilder vom Gerät abspielen. Filme offline speichern. Favoriten und Einstellungen sichern und wiederherstellen.</p></div>
+   </div>
+   <div class="gh">Quellen und Erweiterungen</div>
+   <div class="grid">
+    <div class="card hl"><span class="ico">📡</span><h3>M3U und Stalker</h3><p>Live-TV aus eigenen M3U/IPTV-Listen und Stalker-Portalen (Stalker Pro), mit Senderliste und Programm. Du trägst deine eigenen Zugänge ein.</p></div>
+    <div class="card hl"><span class="ico">🧱</span><h3>Scraper</h3><p>Quellen (Scraper) laden, einschalten und abschalten. Ein Scraper holt Titel und Links aus einer Quelle. Du lädst sie selbst herunter und installierst sie auf eigene Verantwortung.</p></div>
+    <div class="card hl"><span class="ico">🛠</span><h3>Scraper-Baukasten</h3><p>Eigene Scraper bauen, ganz ohne Programmieren: Adresse eingeben, mit dem Assistenten die Felder antippen, fertig.</p></div>
+    <div class="card hl"><span class="ico">📦</span><h3>Kodi-Addons</h3><p>Kodi-Addons und Repositories direkt in MovieScout installieren und nutzen. Fehlende Bausteine lädt MovieScout nach, eine Prüfung zeigt vorher, ob ein Addon läuft. Addons werden auch mitgesichert.</p></div>
+    <div class="card hl"><span class="ico">🧩</span><h3>Gadgets</h3><p>Kleine Zusatzfunktionen, die du dazuholst, ohne die App neu zu installieren: Wetter, Filmtipp des Tages, Glücksrad, Neue-Folgen-Wächter, Jugendschutz, Küchen-Timer und mehr.</p></div>
+   </div>
+   <div class="gh">Bedienung und Zuhause</div>
+   <div class="grid">
+    <div class="card hl"><span class="ico">🎤</span><h3>Sprachsteuerung</h3><p>Mikrofon antippen und sprechen: „Suche Film Matrix“, „Starte Tatort“, „Pause“, „Vorspulen 2 Minuten“, „Lauter“, „Untertitel“.</p></div>
+    <div class="card hl"><span class="ico">💬</span><h3>Familienchat</h3><p>Ein Chat für alle Geräte im Haus. Tipps, Filme und Links gehen direkt an die Familie, neue Nachrichten melden sich sofort.</p></div>
+    <div class="card hl"><span class="ico">📱</span><h3>Handy dazu</h3><p>Das Handy als Fernbedienung, als Controller beim Spielen und zum Mitschauen im WLAN. Vom Handy aus auf dem Fernseher abspielen.</p></div>
+    <div class="card hl"><span class="ico">🏠</span><h3>App oder Startbildschirm</h3><p>Du entscheidest: nur als App nutzen oder als Startbildschirm. Dann öffnet die Home-Taste MovieScout, auch auf Google TV.</p></div>
+    <div class="card hl"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren, zum Beispiel Tetris, Pong, Solitaire und Filmquiz. Gewaltfrei und für Kinder geeignet.</p></div>
     <div class="card"><span class="ico">🎨</span><h3>Dein Aussehen</h3><p>Farben, Leisten, Startseite und Desktop-Look einstellen. Bildschirmschoner mit Uhr.</p></div>
+    <div class="card"><span class="ico">📰</span><h3>Nachrichten und Notizen</h3><p>Eigene Nachrichten-Feeds und Notizen als Leiste auf der Startseite.</p></div>
+    <div class="card"><span class="ico">📹</span><h3>Haus</h3><p>Die Kamera deines Handys live auf dem Fernseher zeigen.</p></div>
    </div>
   </div>
  </section>
