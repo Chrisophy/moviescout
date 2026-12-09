@@ -183,8 +183,8 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
     <div class="card hl"><span class="ico">💬</span><h3>Familienchat</h3><p>Ein Chat für alle Geräte im Haus. Tipps, Filme und Links gehen direkt an die Familie, neue Nachrichten melden sich sofort.</p></div>
     <div class="card hl"><span class="ico">📱</span><h3>Handy dazu</h3><p>Das Handy als Fernbedienung, als Controller beim Spielen und zum Mitschauen im WLAN. Vom Handy aus auf dem Fernseher abspielen.</p></div>
     <div class="card hl"><span class="ico">🏠</span><h3>App oder Startbildschirm</h3><p>Du entscheidest: nur als App nutzen oder als Startbildschirm. Dann öffnet die Home-Taste MovieScout, auch auf Google TV.</p></div>
-    <div class="card hl"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren, zum Beispiel Tetris, Pong, Solitaire und Filmquiz. Gewaltfrei und für Kinder geeignet.</p></div>
-    <div class="card"><span class="ico">🎨</span><h3>Dein Aussehen</h3><p>Farben, Leisten, Startseite und Desktop-Look einstellen. Bildschirmschoner mit Uhr.</p></div>
+    <div class="card hl"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren, zum Beispiel Tetris, Pong, Solitaire und Filmquiz. Gewaltfrei und für Kinder geeignet. Mit der Zurück-Taste pausierst du, nochmal Zurück beendet das Spiel.</p></div>
+    <div class="card"><span class="ico">🎨</span><h3>Dein Aussehen</h3><p>Farben, Leisten, Startseite und Desktop-Look einstellen. Acht Desktop-Looks zur Wahl, darunter Klassik 95, Minze, Himbeere und Konsole. Bildschirmschoner mit Uhr.</p></div>
     <div class="card"><span class="ico">📰</span><h3>Nachrichten und Notizen</h3><p>Eigene Nachrichten-Feeds und Notizen als Leiste auf der Startseite.</p></div>
     <div class="card"><span class="ico">📹</span><h3>Haus</h3><p>Die Kamera deines Handys live auf dem Fernseher zeigen.</p></div>
    </div>
@@ -373,7 +373,7 @@ var GAL=[
  {s:'./entdecken-handy.jpg',t:'Entdecken am Handy'},
  {s:'./desktop.jpg',t:'Desktop-Look mit Startleiste'},
  {s:'./fern.jpg',t:'Handy als Fernbedienung'},
- {s:'https://raw.githubusercontent.com/Chrisophy/updates/main/MovieScout.jpg',t:'Startmenü'}
+ {s:'./desktop-looks.jpg',t:'Desktop-Looks: Klassik 95, Minze, Himbeere, Konsole'}
 ];
 var gi=0,gImg=$('#gImg'),gCap=$('#gCap'),gTh=$('#gThumbs');
 GAL.forEach(function(g,i){var b=document.createElement('button');b.setAttribute('aria-label',g.t);var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=g.s;b.appendChild(im);b.onclick=function(){gShow(i)};gTh.appendChild(b)});
