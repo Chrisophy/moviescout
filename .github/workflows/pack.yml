@@ -1,1 +1,48 @@
+name: SYSTEM ZIP entpacken
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'SYSTEM/*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: system-entpacken
+  cancel-in-progress: false
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: ZIP in SYSTEM entpacken
+        run: |
+          cd SYSTEM
+          find . -maxdepth 1 -type f -name '*.zip' -print0 | while IFS= read -r -d '' f; do
+            echo "Entpacke $f nach SYSTEM/ ..."
+            unzip -o "$f" -d .
+            rm -f "$f"
+          done
+          rm -rf .github
+          rm -rf __MACOSX
+
+      - name: Änderungen committen und pushen
+        run: |
+          git config --global user.name "GitHub Action Bot"
+          git config --global user.email "action@github.com"
+          git add -A SYSTEM
+          if git diff --staged --quiet; then
+            echo "Nichts zu tun."
+          else
+            git commit -m "SYSTEM: ZIP automatisch entpackt [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
 
