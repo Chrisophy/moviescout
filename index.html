@@ -32,6 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .t-grn{background:linear-gradient(145deg,#52d17a,#1a7a45)}
 .t-pink{background:linear-gradient(145deg,#ff6ec7,#b3157a)}
 .t-yel{background:linear-gradient(145deg,#ffd04a,#c78b00)}
+.t-cyan{background:linear-gradient(145deg,#3ad0ff,#0a6fa8)}
 .hero{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(580px,92vw);text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.45);pointer-events:none}
 .hero>*{pointer-events:auto}
 .brand{font-weight:800;font-size:clamp(40px,8vw,64px);line-height:1.05;letter-spacing:.3px}
@@ -93,6 +94,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gt button{width:60px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#0b0f16;padding:0}
 .gt button.on{border-color:var(--acc)}
 .gt img{width:100%;height:100%;object-fit:cover;display:block}
+.np{position:sticky;top:-18px;z-index:3;margin:0 0 10px;box-shadow:0 6px 10px -4px rgba(0,0,0,.5);padding:10px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-weight:700;min-height:44px}
+.aud{display:block;width:100%;margin-bottom:12px}
+.mc{display:flex;gap:10px;margin-bottom:12px}
+.mc button{flex:1;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:700}
+.mc button:hover,.mc button:focus-visible{border-color:#fff}
+.pl{display:grid;gap:8px}
+.tr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);text-align:left;font-weight:600}
+.tr:hover,.tr:focus-visible{border-color:#fff}
+.tr.on{border-color:var(--acc)}
+.tr .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:14px}
+.tr.on .n{background:var(--acc)}
 .vlink{display:inline-block;margin-top:12px;color:#8fc0ff;text-decoration:underline;font-size:14px}
 #bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);display:flex;align-items:center;gap:2px;background:rgba(10,18,34,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12);z-index:1000}
 .bb{width:48px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none}
@@ -128,6 +140,7 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <a class="ic" data-n="anleitung" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Anleitung.pdf" target="_blank" rel="noopener"><span class="tile t-blue">📘</span>Anleitung</a>
   <a class="ic" data-n="bilderbuch" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Bilderbuch.pdf" target="_blank" rel="noopener"><span class="tile t-pur">🖼</span>Bilderbuch</a>
   <button class="ic" data-w="video"><span class="tile t-pink">▶</span>Video</button>
+  <button class="ic" data-w="musik"><span class="tile t-cyan">🎵</span>Musik</button>
   <button class="ic" data-w="funk"><span class="tile t-teal">✨</span>Das kann MovieScout</button>
   <button class="ic" data-w="start"><span class="tile t-org">🚀</span>In 5 Schritten</button>
   <button class="ic" data-w="shot"><span class="tile t-grn">📷</span>Screenshots</button>
@@ -139,7 +152,7 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <div class="tag">Filme, Serien, Live-TV und Spiele in einer App.</div>
   <a class="dl" href="https://www.dropbox.com/scl/fi/flqxx37n848j51yonooso/MovieScout.apk?rlkey=0zcjslenfmhzvr7oq4imdkqaq&amp;st=bu2ef437&amp;dl=1">⬇ MovieScout laden (APK)</a>
   <div class="dcode">Am Fernseher: Downloader-App öffnen und den Code <b>4790706</b> eingeben.</div>
-  <div style="margin-top:14px"><button class="vbtn" data-w="video">▶ Video ansehen</button></div>
+  <div style="margin-top:14px"><button class="vbtn" data-w="video">▶ Video ansehen</button> <button class="vbtn" data-w="musik">🎵 Musik hören</button></div>
   <div class="note">Läuft auf Android TV, Google TV, Fire TV, Handy und Tablet.<br>M3U, Stalker, Scraper und viele Kodi-Addons laufen direkt mit.<br>Enthält keine Sender, Streams oder Inhalte.</div>
  </div>
 
@@ -154,6 +167,19 @@ noscript .ns a{color:#7db2ff;text-decoration:underline}
   <div class="wb">
    <video class="vid" id="vid" controls playsinline preload="none" src="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=1"></video>
    <a class="vlink" href="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=0" target="_blank" rel="noopener">Video bei Dropbox ansehen</a>
+  </div>
+ </section>
+
+
+ <section class="win" id="w-musik" data-t="🎵|Musik">
+  <div class="wb">
+   <h2>Meine Musik</h2>
+   <p class="sub">Eigene Titel von IT('s) Possible. Antippen oder mit OK abspielen.</p>
+   <div class="np" id="mNow">Bitte einen Titel wählen</div>
+   <audio class="aud" id="aud" controls preload="none"></audio>
+   <div class="mc"><button id="mPrev" aria-label="Voriger Titel">⏮ Zurück</button><button id="mNext" aria-label="Nächster Titel">Weiter ⏭</button></div>
+   <div class="pl" id="mList"></div>
+   <a class="vlink" href="https://github.com/Chrisophy/musik/tree/main/mp3" target="_blank" rel="noopener">Alle Titel bei GitHub</a>
   </div>
  </section>
 
@@ -301,9 +327,11 @@ function openW(id){
  front(id);
  if(id==='video'){var vv=document.getElementById('vid');try{var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}}
  var f=$('.wx',w.el);if(f)f.focus({preventScroll:true});
+ if(id==='musik'){var tr=$('.tr',w.el);if(tr)tr.focus({preventScroll:true})}
 }
 function closeW(id){
- var w=wins[id];if(id==='video'){var v=document.getElementById('vid');if(v)v.pause()}w.el.classList.remove('open');
+ var w=wins[id];if(id==='video'){var v=document.getElementById('vid');if(v)v.pause()}
+ if(id==='musik'){var au=document.getElementById('aud');if(au)au.pause()}w.el.classList.remove('open');
  if(w.task){w.task.remove();w.task=null}
  order=order.filter(function(x){return x!==id});
  if(order.length)front(order[order.length-1]);
@@ -320,6 +348,7 @@ var items=[
  {t:'Anleitung',s:'Schritt für Schritt (PDF)',i:'📘',c:'t-blue',h:$('[data-n=anleitung]').getAttribute('href'),b:1},
  {t:'Bilderbuch',s:'Ein Bild pro Seite (PDF)',i:'🖼',c:'t-pur',h:$('[data-n=bilderbuch]').getAttribute('href'),b:1},
  {t:'Video',s:'Kurz vorgestellt',i:'▶',c:'t-pink',w:'video'},
+ {t:'Musik',s:'Eigene Titel anhören',i:'🎵',c:'t-cyan',w:'musik'},
  {t:'Das kann MovieScout',s:'Alle Funktionen',i:'✨',c:'t-teal',w:'funk'},
  {t:'In 5 Schritten',s:'Schnellstart',i:'🚀',c:'t-org',w:'start'},
  {t:'Screenshots',s:'So sieht es aus',i:'📷',c:'t-grn',w:'shot'},
@@ -367,6 +396,42 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('pointerdown',function(e){
  if(start.classList.contains('open')&&!e.target.closest('#start')&&!e.target.closest('#bStart')&&!e.target.closest('#bSearch'))closeStart();
+});
+var MB='https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/';
+var MU=[
+ {t:'Mach dein eigenes Licht',f:'IT(\u2018s) Possible - Mach dein eigenes Licht.mp3'},
+ {t:'Mach dein eigenes Licht (Remix)',f:"IT('s) Possible - Mach dein eigenes Licht (Remix).mp3"},
+ {t:'Dein Skin',f:"IT('s) Possible - Dein Skin.mp3"},
+ {t:'Mein Code',f:"IT('s) Possible - Mein Code.mp3"},
+ {t:'Das Team',f:"IT('s) Possible - Das Team.mp3"},
+ {t:'Tournee la cl',f:"IT('s) Possible - Tournee la cl.mp3"}
+];
+var mi=-1,aud=$('#aud'),mList=$('#mList'),mNow=$('#mNow');
+function mMark(){
+ $$('.tr',mList).forEach(function(b,k){b.classList.toggle('on',k===mi)});
+ mNow.textContent=mi<0?'Bitte einen Titel wählen':'▶ '+MU[mi].t;
+}
+function mPlay(i){
+ mi=(i+MU.length)%MU.length;aud.src=MB+encodeURIComponent(MU[mi].f);
+ try{var pr=aud.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}
+ mMark();
+}
+MU.forEach(function(m,i){
+ var b=document.createElement('button');b.className='tr';b.innerHTML='<span class="n"></span><span class="tt"></span>';
+ $('.n',b).textContent=i+1;$('.tt',b).textContent=m.t;
+ b.onclick=function(){mPlay(i)};mList.appendChild(b);
+});
+aud.addEventListener('ended',function(){mPlay(mi+1)});
+aud.addEventListener('error',function(){if(mi>=0)mNow.textContent='Titel lässt sich nicht laden: '+MU[mi].t});
+$('#mPrev').onclick=function(){mPlay(mi<0?0:mi-1)};
+$('#mNext').onclick=function(){mPlay(mi+1)};
+mList.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ var l=$$('.tr',mList),i=l.indexOf(document.activeElement);if(i<0)return;
+ e.preventDefault();
+ if(e.key==='ArrowDown'&&i<l.length-1)l[i+1].focus();
+ else if(e.key==='ArrowUp'&&i>0)l[i-1].focus();
+ else if(e.key==='ArrowUp')$('#mNext').focus();
 });
 var GAL=[
  {s:'./entdecken-tv.jpg',t:'Entdecken am Fernseher'},
