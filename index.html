@@ -1,485 +1,1234 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MovieScout – Filme, Serien, Live-TV und Spiele für Fernseher und Handy</title>
-<meta name="description" content="MovieScout von IT('s) Possible: eine App für Filme, Serien, Live-TV und Spiele. Bedienbar mit Fernbedienung, Handy und Tablet. Download, Anleitung und Bilderbuch.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MovieScout – by IT('s) Possible">
-<meta property="og:description" content="Filme, Serien, Live-TV und Spiele in einer App, gemacht für die Fernbedienung. Download, Anleitung und Bilderbuch.">
-<meta property="og:image" content="https://chrisophy.github.io/moviescout/entdecken-tv.jpg">
-<meta property="og:url" content="https://chrisophy.github.io/moviescout/">
-<meta name="theme-color" content="#0b3a8c">
-<style>
-:root{--bg:#1a1f26;--bg2:#202630;--panel:#2f3745;--line:#3b4454;--ink:#fff;--mut:#9aa4b5;--acc:#ee2a55;--bar:56px}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:radial-gradient(120% 90% at 18% 12%,#1a6fd6 0%,#1159b8 28%,#0b3a8c 62%,#07204f 100%) fixed;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#desk{position:fixed;left:0;right:0;top:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
-.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:22px 10px;max-width:520px}
-.ic{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 2px;border-radius:12px;text-align:center;font-size:14px;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.ic:hover,.ic:focus-visible{background:rgba(255,255,255,.14)}
-.tile{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.t-red{background:linear-gradient(145deg,#ff4d77,#a3123a)}
-.t-blue{background:linear-gradient(145deg,#4a8dff,#1b49b5)}
-.t-pur{background:linear-gradient(145deg,#9b6bff,#4b27a8)}
-.t-teal{background:linear-gradient(145deg,#2fc9b6,#0e6f7e)}
-.t-org{background:linear-gradient(145deg,#ffa23c,#c4540a)}
-.t-grn{background:linear-gradient(145deg,#52d17a,#1a7a45)}
-.t-pink{background:linear-gradient(145deg,#ff6ec7,#b3157a)}
-.t-yel{background:linear-gradient(145deg,#ffd04a,#c78b00)}
-.t-cyan{background:linear-gradient(145deg,#3ad0ff,#0a6fa8)}
-.hero{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(580px,92vw);text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.45);pointer-events:none}
-.hero>*{pointer-events:auto}
-.brand{font-weight:800;font-size:clamp(40px,8vw,64px);line-height:1.05;letter-spacing:.3px}
-.brand b{color:var(--acc);text-shadow:none}
-.tag{font-size:clamp(18px,3.4vw,24px);margin:12px 0 22px;font-weight:600}
-.dl{display:inline-block;background:var(--acc);border-radius:999px;padding:16px 34px;font-weight:800;font-size:19px;box-shadow:0 10px 28px rgba(0,0,0,.4);text-shadow:none;border:2px solid var(--acc)}
-.dl:hover,.dl:focus-visible{border-color:#fff;transform:translateY(-1px)}
-.dcode{margin-top:14px;font-size:15px}
-.dcode b{display:inline-block;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:2px 10px;letter-spacing:.12em;font-size:17px}
-.note{margin-top:16px;font-size:14px;opacity:.9}
-.vbtn{padding:10px 22px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);font-weight:700;text-shadow:none}
-.vbtn:hover,.vbtn:focus-visible{border-color:#fff;background:rgba(255,255,255,.22)}
-.foot{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:0 12px}
-.by{font-size:14px;opacity:.9;padding:3px 0 5px}
-.foot a{display:block;text-decoration:underline;padding:3px 0}
-.foot a:hover,.foot a:focus-visible{color:#cfe3ff}
-@media(min-width:821px) and (min-height:780px){
- .icons{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:repeat(auto-fill,112px);grid-auto-columns:112px;max-width:none;height:100%;gap:6px 6px;padding:16px 14px;align-content:start}
- .hero{left:calc(50% + 60px)}
-}
-.win{position:absolute;display:none;flex-direction:column;width:min(740px,92vw);max-height:calc(100% - 20px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
-.win.open{display:flex}
-.wh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:var(--bg2);border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
-.wh span.t{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wx{width:38px;height:34px;border-radius:8px;font-size:18px}
-.wx:hover,.wx:focus-visible{background:var(--acc)}
-.wb{overflow:auto;padding:18px 18px 22px}
-@media(max-width:820px),(max-height:779px){.win{position:fixed;left:0!important;top:0!important;width:auto;max-height:none;right:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom));border-radius:0;border:0}.wh{cursor:default}
- #desk{display:flex;flex-direction:column;overflow-y:auto}
- .icons{flex:none;width:100%}
- .hero{position:static;transform:none;margin:auto;padding:18px 0}
- .foot{position:static;flex:none;padding:10px 12px 14px}}
-@media(max-height:779px) and (min-width:560px){.icons{grid-template-columns:repeat(8,1fr);max-width:none;gap:6px 4px;padding:12px 10px}.hero{width:min(640px,92vw);padding:8px 0 14px}.tag{margin:8px 0 14px}.brand{font-size:44px}}
-.wb h2{font-size:22px;margin-bottom:4px}
-.wb h2:after{content:"";display:block;width:42px;height:4px;background:var(--acc);margin:8px 0 16px;border-radius:2px}
-.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 62px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800}
-.steps b{display:block}
-.steps span,.sub{color:var(--mut);font-size:15px}
-.sub{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card.hl{border-color:var(--acc)}
-.card h3{font-size:16px;margin:2px 0 4px}
-.card p{color:var(--mut);font-size:14px}
-.ico{font-size:24px;display:block}
-.box{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:16px 18px}
-.box p{color:var(--mut);margin-top:6px}
-.vid{display:block;width:100%;background:#000;border-radius:12px;max-height:70vh}
-.gh{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.gv{position:relative;background:#0b0f16;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;height:min(62vh,640px);overflow:hidden}
-.gv img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.gn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border-radius:12px;background:rgba(10,18,34,.72);font-size:34px;line-height:1;z-index:2}
-.gn:hover,.gn:focus-visible{background:var(--acc)}
-.gp{left:8px}.gx{right:8px}
-.gc{text-align:center;margin:12px 0 10px;font-weight:700}
-.gt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.gt button{width:60px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#0b0f16;padding:0}
-.gt button.on{border-color:var(--acc)}
-.gt img{width:100%;height:100%;object-fit:cover;display:block}
-.qrb{display:block;width:min(340px,100%,max(170px,calc(100vh - 330px)));aspect-ratio:1;margin:6px auto 14px;background:#fff;padding:14px;border-radius:14px}
-.qrb img{width:100%;height:100%;display:block;image-rendering:pixelated}
-.qrt{text-align:center;color:var(--mut)}
-.qrt b{color:#fff;font-size:18px}
-.np{position:sticky;top:-18px;z-index:3;margin:0 0 10px;box-shadow:0 6px 10px -4px rgba(0,0,0,.5);padding:10px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-weight:700;min-height:44px}
-.aud{display:block;width:100%;margin-bottom:12px}
-.mc{display:flex;gap:10px;margin-bottom:12px}
-.mc button{flex:1;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:700}
-.mc button:hover,.mc button:focus-visible{border-color:#fff}
-.pl{display:grid;gap:8px}
-.tr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);text-align:left;font-weight:600}
-.tr:hover,.tr:focus-visible{border-color:#fff}
-.tr.on{border-color:var(--acc)}
-.tr .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:14px}
-.tr.on .n{background:var(--acc)}
-.vlink{display:inline-block;margin-top:12px;color:#8fc0ff;text-decoration:underline;font-size:14px}
-#bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);display:flex;align-items:center;gap:2px;background:rgba(10,18,34,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12);z-index:1000}
-.bb{width:48px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none}
-.bb:hover,.bb:focus-visible,.bb.on{background:rgba(255,255,255,.16)}
-.bb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.logo{width:26px;height:26px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
-.logo:after{content:"";margin-left:3px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
-#tasks{flex:1;display:flex;gap:4px;overflow-x:auto;padding:0 6px;scrollbar-width:none}
-#tasks::-webkit-scrollbar{display:none}
-.task{flex:none;min-width:44px;height:40px;border-radius:9px;padding:0 10px;font-size:20px;background:rgba(255,255,255,.1);border-bottom:3px solid transparent}
-.task.act{background:rgba(255,255,255,.2);border-bottom-color:var(--acc)}
-#clk{flex:none;text-align:right;padding:0 8px;line-height:1.15;font-weight:700}
-#clk small{display:block;font-weight:400;font-size:12px;color:#c7d3ea}
-#start{position:fixed;left:8px;bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 8px);width:min(350px,calc(100vw - 16px));max-height:calc(100% - var(--bar) - 24px);display:none;flex-direction:column;background:rgba(18,26,42,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);z-index:1001;overflow:hidden}
-#start.open{display:flex}
-#q{margin:12px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#fff;font:inherit;outline:none}
-#q:focus{border-color:#fff}
-#sl{overflow:auto;padding:0 8px 10px;display:grid;gap:2px}
-.si{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;text-align:left}
-.si:hover,.si:focus-visible{background:rgba(255,255,255,.12)}
-.si .tile{width:38px;height:38px;border-radius:11px;font-size:20px;flex:none}
-.si small{display:block;color:var(--mut);font-size:12px}
-.no{display:none}
-noscript .ns{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:24px;z-index:99}
-noscript .ns a{color:#7db2ff;text-decoration:underline}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT('s) Possible // Team Releases & Showcase</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#050505',
+              dark: '#0a0a0a',
+              card: '#0d0d0d',
+              gloss: '#171717',
+              border: '#14532d',
+              cyan: '#22c55e',
+              blue: '#3b82f6',
+              neon: '#4ade80',
+              royal: '#16a34a',
+              deep: '#111111'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #050505;
+      background-image: 
+        radial-gradient(circle at 20% 15%, rgba(34, 197, 94, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .glossy-reflection {
+      position: relative;
+      overflow: hidden;
+    }
+    .glossy-reflection::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 45%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 80%, rgba(255, 255, 255, 0) 100%);
+      border-radius: inherit; pointer-events: none; z-index: 10;
+    }
+
+    .glossy-button {
+      position: relative; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glossy-button::after {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 50%; height: 200%;
+      background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: rotate(25deg); transition: all 0.6s ease;
+    }
+    .glossy-button:hover::after { left: 130%; }
+
+    .neon-card {
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    .neon-card:hover {
+      border-color: rgba(34, 197, 94, 0.5);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .text-glossy {
+      background: linear-gradient(180deg, #ffffff 0%, #bbf7d0 45%, #22c55e 70%, #16a34a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+    }
+
+    .bg-grid-pattern {
+      background-size: 30px 30px;
+      background-image: 
+        linear-gradient(to right, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #14532d; border-radius: 3px; border: 1px solid #22c55e; }
+    ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-green-500 selection:text-black">
 
-<div id="desk">
- <nav class="icons" id="icons" aria-label="Desktop">
-  <a class="ic" data-n="dl" href="https://t1p.de/jzpgn"><span class="tile t-red">⬇</span>MovieScout laden</a>
-  <a class="ic" data-n="anleitung" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Anleitung.pdf" target="_blank" rel="noopener"><span class="tile t-blue">📘</span>Anleitung</a>
-  <a class="ic" data-n="bilderbuch" href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Bilderbuch.pdf" target="_blank" rel="noopener"><span class="tile t-pur">🖼</span>Bilderbuch</a>
-  <button class="ic" data-w="video"><span class="tile t-pink">▶</span>Video</button>
-  <button class="ic" data-w="qr"><span class="tile t-grn">🔳</span>QR-Code</button>
-  <button class="ic" data-w="musik"><span class="tile t-cyan">🎵</span>Musik</button>
-  <button class="ic" data-w="funk"><span class="tile t-teal">✨</span>Das kann MovieScout</button>
-  <button class="ic" data-w="start"><span class="tile t-org">🚀</span>In 5 Schritten</button>
-  <button class="ic" data-w="shot"><span class="tile t-grn">📷</span>Screenshots</button>
-  <button class="ic" data-w="wichtig"><span class="tile t-yel">ℹ️</span>Wichtig</button>
- </nav>
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
 
- <div class="hero">
-  <div class="brand">Movie<b>Scout</b></div>
-  <div class="tag">Filme, Serien, Live-TV und Spiele in einer App.</div>
-  <a class="dl" href="https://t1p.de/jzpgn">⬇ MovieScout laden (APK)</a>
-  <div class="dcode">Am Fernseher: Downloader-App öffnen und den Code <b>4790706</b> eingeben.</div>
-  <div style="margin-top:14px"><button class="vbtn" data-w="video">▶ Video ansehen</button> <button class="vbtn" data-w="musik">🎵 Musik hören</button></div>
-  <div class="note">Läuft auf Android TV, Google TV, Fire TV, Handy und Tablet.<br>M3U, Stalker, Scraper und viele Kodi-Addons laufen direkt mit.<br>Enthält keine Sender, Streams oder Inhalte.</div>
- </div>
+  <div class="relative z-10 flex-col flex min-h-screen">
 
- <footer class="foot">
-  <div class="by">by IT('s) Possible</div>
-  <a href="https://mr-evil1.github.io/kodi-media-repo" target="_blank" rel="noopener">https://mr-evil1.github.io/kodi-media-repo</a>
-  <a href="https://chrisophy.github.io/KSG/buildbauer.html" target="_blank" rel="noopener">Buildbauer-Anleitung zum ITs Possible Wizard</a>
-  <a href="https://chrisophy.github.io/home" target="_blank" rel="noopener">https://chrisophy.github.io/home</a>
- </footer>
+    <header class="border-b border-green-500/30 bg-brand-dark/95 backdrop-blur-md sticky top-0 z-40 shadow-lg w-full">
+      <div class="w-full px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+        
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="resetFilters()">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 via-green-600 to-neutral-900 p-0.5 shadow-[0_0_15px_rgba(34, 197, 94,0.6)] glossy-reflection flex-shrink-0">
+            <div class="w-full h-full bg-brand-black rounded-[10px] flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-base text-green-400 animate-pulse"></i>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-display font-black text-sm sm:text-lg tracking-wider text-glossy uppercase flex items-center gap-2">
+              IT('s) <span class="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">Possible</span>
+              <span class="text-[9px] font-sans px-1.5 py-0.5 rounded bg-green-500/20 text-green-300 border border-green-400/45">SHOWCASE</span>
+            </h1>
+            <p class="text-[11px] text-green-300 font-medium tracking-wide flex items-center gap-1.5">
+              <i class="fa-solid fa-code-merge text-[10px] text-orange-400"></i> Curated by mr-evil1 & zusatzmetall
+            </p>
+          </div>
+        </div>
 
- <section class="win" id="w-video" data-t="▶|Video">
-  <div class="wb">
-   <video class="vid" id="vid" controls playsinline preload="none" src="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=1"></video>
-   <a class="vlink" href="https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&amp;st=eu2ev10k&amp;dl=0" target="_blank" rel="noopener">Video bei Dropbox ansehen</a>
+        <div class="flex items-center space-x-3 sm:space-x-4 text-xs bg-brand-black/80 px-4 py-2 rounded-xl border border-green-500/30 shadow-[0_0_10px_rgba(34, 197, 94,0.15)] flex-shrink-0">
+          <div class="flex items-center space-x-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+            <span class="hidden sm:inline text-slate-400">Status:</span>
+            <span id="repo-status" class="text-green-400 font-bold">Lade Repo...</span>
+          </div>
+          <div class="h-3.5 w-px bg-slate-800"></div>
+          <div>
+            <span class="hidden sm:inline text-slate-400">Einträge:</span>
+            <span id="stat-count" class="text-green-400 font-bold">0</span>
+          </div>
+          <div class="h-3.5 w-px bg-slate-800"></div>
+          <div>
+            <span class="hidden sm:inline text-slate-400">Downloads:</span>
+            <span id="stat-downloads" class="text-green-300 font-bold">0</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="h-0.5 w-full bg-gradient-to-r from-green-500 via-orange-500 to-red-500"></div>
+    </header>
+
+    <section class="relative w-full px-4 sm:px-8 pt-4 pb-2">
+      <div class="w-full flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-brand-dark/90 p-3 rounded-xl border border-green-500/20 glossy-reflection mb-3 shadow-lg">
+        
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-green-400 text-xs"></i>
+          <input type="text" id="search-input" oninput="handleSearch()" placeholder="Suche nach Addons, Apps, Tools..." class="w-full bg-brand-black/90 border border-green-500/30 rounded-lg pl-10 pr-8 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-green-400 shadow-inner" />
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-green-400 text-xs">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-[11px] font-medium text-slate-400 whitespace-nowrap"><i class="fa-solid fa-sort mr-1 text-green-400"></i>Sort:</span>
+            <select id="sort-select" onchange="renderToplist()" class="bg-brand-black border border-green-500/30 text-xs text-green-300 font-semibold rounded-lg px-3 py-2 focus:outline-none">
+              <option value="stars">⭐ Meine Sterne</option>
+              <option value="default">📌 Standard</option>
+              <option value="newest">⚡ Neueste</option>
+              <option value="downloads">📥 Downloads</option>
+              <option value="alpha">🔤 A-Z</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 py-1">
+        <button onclick="setCategory('all')" class="cat-tab glossy-button active px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-green-400 bg-green-500/20 text-green-300 shadow-[0_0_10px_rgba(34, 197, 94,0.2)]" data-cat="all">
+          <i class="fa-solid fa-globe mr-1.5"></i> Alle
+        </button>
+        <button onclick="setCategory('plugin.video')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="plugin.video">
+          <i class="fa-solid fa-play-circle mr-1.5 text-blue-400"></i> Video Addons
+        </button>
+        <button onclick="setCategory('script')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="script">
+          <i class="fa-solid fa-code mr-1.5 text-green-400"></i> Scripte
+        </button>
+        <button onclick="setCategory('service')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="service">
+          <i class="fa-solid fa-gears mr-1.5 text-red-400"></i> Services
+        </button>
+        <button onclick="setCategory('repository')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="repository">
+          <i class="fa-solid fa-box-archive mr-1.5 text-orange-400"></i> Repositories
+        </button>
+        <button onclick="setCategory('android')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="android">
+          <i class="fa-brands fa-android mr-1.5 text-green-400"></i> Android APKs
+        </button>
+        <button onclick="setCategory('web')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="web">
+          <i class="fa-solid fa-globe mr-1.5 text-orange-400"></i> Web Links
+        </button>
+        <button onclick="setCategory('music')" class="cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white" data-cat="music">
+          <i class="fa-solid fa-music mr-1.5 text-red-400"></i> Musik
+        </button>
+      </div>
+
+    </section>
+
+    <main class="w-full px-4 sm:px-8 mb-12 flex-1">
+      <div id="spotlight-container" class="mb-4"></div>
+      <div id="toplist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <div id="empty-state" class="hidden text-center py-16 neon-card rounded-xl border border-green-500/20">
+        <i class="fa-solid fa-ghost text-5xl text-green-500/30 mb-3 animate-bounce"></i>
+        <h3 class="text-base font-bold text-white">Keine Einträge gefunden</h3>
+        <p class="text-slate-400 text-xs mt-1">Versuche andere Suchbegriffe oder Kategorien.</p>
+      </div>
+    </main>
+
+    <footer class="border-t border-green-500/20 bg-brand-dark/90 py-4 text-center text-[11px] text-slate-400 w-full">
+      <div class="w-full px-4 flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-shield-halved text-green-400"></i>
+        <span class="font-display tracking-widest text-white">IT('s) Possible</span>
+        <span>&copy; 2026</span>
+      </div>
+    </footer>
+
   </div>
- </section>
 
-
- <section class="win" id="w-qr" data-t="🔳|QR-Code">
-  <div class="wb">
-   <h2>MovieScout laden</h2>
-   <div class="qrb"><img alt="QR-Code zum Download von MovieScout" src="data:image/png;base64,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"></div>
-   <p class="qrt"><b>Mit dem Handy scannen</b><br>Die Kamera auf den Code richten, der Download startet über den Link.<br>https://t1p.de/jzpgn</p>
+  <div id="modal-detail" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 hidden">
+    <div class="neon-card glossy-reflection max-w-lg w-full rounded-xl border border-green-400/50 p-5 max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeDetailModal()" class="absolute right-3 top-3 text-slate-400 hover:text-white bg-brand-black/60 p-1.5 rounded-full border border-green-500/30 z-20">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div id="detail-content"></div>
+    </div>
   </div>
- </section>
 
- <section class="win" id="w-musik" data-t="🎵|Musik">
-  <div class="wb">
-   <h2>Meine Musik</h2>
-   <p class="sub">Eigene Titel von IT('s) Possible. Antippen oder mit OK abspielen.</p>
-   <div class="np" id="mNow">Bitte einen Titel wählen</div>
-   <audio class="aud" id="aud" controls preload="none"></audio>
-   <div class="mc"><button id="mPrev" aria-label="Voriger Titel">⏮ Zurück</button><button id="mNext" aria-label="Nächster Titel">Weiter ⏭</button></div>
-   <div class="pl" id="mList"></div>
-   <a class="vlink" href="https://github.com/Chrisophy/musik/tree/main/mp3" target="_blank" rel="noopener">Alle Titel bei GitHub</a>
+  <div id="modal-trailer" class="fixed inset-0 bg-black z-[70] flex flex-col items-center justify-center hidden">
+    <div class="absolute top-4 right-4 z-80 flex items-center gap-3">
+      <span id="trailer-title" class="text-xs sm:text-sm font-bold text-green-300 hidden sm:inline"></span>
+      <button onclick="closeTrailerModal()" class="text-white bg-brand-black/80 hover:bg-red-600 px-4 py-2 rounded-full border border-green-500/50 text-sm font-bold flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-xmark text-lg"></i> Schließen
+      </button>
+    </div>
+    <div class="w-full h-full flex items-center justify-center p-0 sm:p-4">
+      <video id="trailer-video-player" controls autoplay playsinline class="w-full h-full max-h-screen object-contain">
+        <source id="trailer-video-source" src="" type="video/mp4">
+        Ihr Browser unterstützt das Video-Tag nicht.
+      </video>
+    </div>
   </div>
- </section>
 
- <section class="win" id="w-funk" data-t="✨|Das kann MovieScout">
-  <div class="wb">
-   <h2>Das kann MovieScout</h2>
-   <p class="sub">Alles lässt sich mit der Fernbedienung erreichen und bedienen. Rot umrandet: Das macht MovieScout besonders.</p>
-   <div class="gh">Schauen</div>
-   <div class="grid">
-    <div class="card"><span class="ico">🎬</span><h3>Filme, Serien, Ton</h3><p>Suchen, stöbern, Info mit Bild, Bewertung und Trailer. Tonspur wählen (Dolby, DTS), Untertitel an- und abschaltbar.</p></div>
-    <div class="card"><span class="ico">📺</span><h3>Live-TV mit Programm</h3><p>Senderliste und TV-Programm als Zeitleiste, Erinnerungen an Sendungen, im Livebild zurückspulen.</p></div>
-    <div class="card"><span class="ico">⭐</span><h3>Deine Listen</h3><p>Favoriten, Meine Liste, Verlauf, eigene Bewertungen und Kommentare. Fortsetzen an der letzten Stelle.</p></div>
-    <div class="card"><span class="ico">🧭</span><h3>Entdecken und Trakt</h3><p>Neu im Kino, am beliebtesten, am besten bewertet. Mit eigenem Trakt-Konto auch Merkliste und Verlauf.</p></div>
-    <div class="card"><span class="ico">🎵</span><h3>Mediaplayer, Offline, Sicherung</h3><p>Musik, Videos und Bilder vom Gerät abspielen. Filme offline speichern. Favoriten und Einstellungen sichern und wiederherstellen.</p></div>
-   </div>
-   <div class="gh">Quellen und Erweiterungen</div>
-   <div class="grid">
-    <div class="card hl"><span class="ico">📡</span><h3>M3U und Stalker</h3><p>Live-TV aus eigenen M3U/IPTV-Listen und Stalker-Portalen (Stalker Pro), mit Senderliste und Programm. Du trägst deine eigenen Zugänge ein.</p></div>
-    <div class="card hl"><span class="ico">🧱</span><h3>Scraper</h3><p>Quellen (Scraper) laden, einschalten und abschalten. Ein Scraper holt Titel und Links aus einer Quelle. Du lädst sie selbst herunter und installierst sie auf eigene Verantwortung.</p></div>
-    <div class="card hl"><span class="ico">🛠</span><h3>Scraper-Baukasten</h3><p>Eigene Scraper bauen, ganz ohne Programmieren: Adresse eingeben, mit dem Assistenten die Felder antippen, fertig.</p></div>
-    <div class="card hl"><span class="ico">📦</span><h3>Kodi-Addons</h3><p>Kodi-Addons und Repositories direkt in MovieScout installieren und nutzen. Fehlende Bausteine lädt MovieScout nach, eine Prüfung zeigt vorher, ob ein Addon läuft. Addons werden auch mitgesichert.</p></div>
-    <div class="card hl"><span class="ico">🧩</span><h3>Gadgets</h3><p>Kleine Zusatzfunktionen, die du dazuholst, ohne die App neu zu installieren: Wetter, Filmtipp des Tages, Glücksrad, Neue-Folgen-Wächter, Jugendschutz, Küchen-Timer und mehr.</p></div>
-   </div>
-   <div class="gh">Bedienung und Zuhause</div>
-   <div class="grid">
-    <div class="card hl"><span class="ico">🎤</span><h3>Sprachsteuerung</h3><p>Mikrofon antippen und sprechen: „Suche Film Matrix“, „Starte Tatort“, „Pause“, „Vorspulen 2 Minuten“, „Lauter“, „Untertitel“.</p></div>
-    <div class="card hl"><span class="ico">💬</span><h3>Familienchat</h3><p>Ein Chat für alle Geräte im Haus. Tipps, Filme und Links gehen direkt an die Familie, neue Nachrichten melden sich sofort.</p></div>
-    <div class="card hl"><span class="ico">📱</span><h3>Handy dazu</h3><p>Das Handy als Fernbedienung, als Controller beim Spielen und zum Mitschauen im WLAN. Vom Handy aus auf dem Fernseher abspielen.</p></div>
-    <div class="card hl"><span class="ico">🏠</span><h3>App oder Startbildschirm</h3><p>Du entscheidest: nur als App nutzen oder als Startbildschirm. Dann öffnet die Home-Taste MovieScout, auch auf Google TV.</p></div>
-    <div class="card hl"><span class="ico">🎮</span><h3>Spiele für die Familie</h3><p>Spiele für Fernseher und Handy, auch zu mehreren, zum Beispiel Tetris, Pong, Solitaire und Filmquiz. Gewaltfrei und für Kinder geeignet. Mit der Zurück-Taste pausierst du, nochmal Zurück beendet das Spiel.</p></div>
-    <div class="card"><span class="ico">🎨</span><h3>Dein Aussehen</h3><p>Farben, Leisten, Startseite und Desktop-Look einstellen. Acht Desktop-Looks zur Wahl, darunter Klassik 95, Minze, Himbeere und Konsole. Bildschirmschoner mit Uhr.</p></div>
-    <div class="card"><span class="ico">📰</span><h3>Nachrichten und Notizen</h3><p>Eigene Nachrichten-Feeds und Notizen als Leiste auf der Startseite.</p></div>
-    <div class="card"><span class="ico">📹</span><h3>Haus</h3><p>Die Kamera deines Handys live auf dem Fernseher zeigen.</p></div>
-   </div>
+  <div id="modal-lightbox" class="fixed inset-0 bg-black/95 backdrop-blur-lg z-[60] flex items-center justify-center p-3 hidden" onclick="closeLightbox()">
+    <button onclick="closeLightbox()" class="absolute right-4 top-4 text-slate-300 hover:text-white bg-brand-black/80 p-2.5 rounded-full border border-green-500/50 z-70">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Vollbild" class="max-w-full max-h-[90vh] object-contain rounded-lg border border-green-400/50 shadow-[0_0_30px_rgba(34, 197, 94,0.3)]" onclick="event.stopPropagation()" />
   </div>
- </section>
 
- <section class="win" id="w-start" data-t="🚀|In 5 Schritten">
-  <div class="wb">
-   <h2>In 5 Schritten loslegen</h2>
-   <p class="sub">Alles ausführlich mit Bildern steht in Anleitung und Bilderbuch.</p>
-   <ol class="steps">
-    <li><b>APK laden und installieren</b><span>Am Handy auf „MovieScout laden“ tippen, die Datei öffnen und die Installation erlauben. Am Fernseher die Downloader-App öffnen und den Code <b>4790706</b> eingeben.</span></li>
-    <li><b>App öffnen</b><span>Der Assistent führt durch die ersten Einstellungen.</span></li>
-    <li><b>Eigene Quellen eintragen</b><span>In den Einstellungen die Quellen hinzufügen, über den Knopf „Vorlage“ geht es am schnellsten.</span></li>
-    <li><b>Gadgets hinzufügen (freiwillig)</b><span>Kleine Zusatzfunktionen und Spiele, ebenfalls über „Vorlage“.</span></li>
-    <li><b>Film oder Serie suchen und abspielen</b><span>Suchen, Info öffnen, Abspielen drücken.</span></li>
-   </ol>
+  <div id="modal-download" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 hidden">
+    <div class="neon-card glossy-reflection max-w-sm w-full rounded-xl border border-green-400/60 p-5 text-center">
+      <div class="w-12 h-12 rounded-xl bg-green-500/20 border border-green-400 text-green-300 flex items-center justify-center mx-auto mb-3 text-xl shadow-[0_0_15px_rgba(34, 197, 94,0.4)]">
+        <i class="fa-solid fa-cloud-arrow-down animate-bounce"></i>
+      </div>
+      <h3 class="text-sm font-bold text-white mb-1" id="dl-title">Download wird vorbereitet</h3>
+      <p class="text-[11px] text-slate-400 mb-3" id="dl-file-info">Mirror Direct Link</p>
+      
+      <div class="bg-brand-black p-3 rounded-lg border border-green-500/30 mb-4">
+        <span class="text-[10px] text-slate-400 uppercase tracking-widest block mb-0.5">Ready in:</span>
+        <div id="dl-countdown" class="text-2xl font-display font-black text-green-400">3</div>
+      </div>
+
+      <div class="space-y-2">
+        <a id="dl-direct-btn" href="#" target="_blank" class="glossy-button block w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-2.5 rounded-lg border border-green-300/40 text-xs hidden">
+          <i class="fa-solid fa-download mr-1.5"></i> Jetzt Herunterladen
+        </a>
+        <button onclick="closeDlModal()" class="w-full py-1.5 bg-slate-800 text-slate-300 text-xs rounded-lg hover:bg-slate-700">Schließen</button>
+      </div>
+    </div>
   </div>
- </section>
 
- <section class="win" id="w-shot" data-t="📷|Screenshots">
-  <div class="wb">
-   <div class="gv"><button class="gn gp" id="gPrev" aria-label="Zurück">‹</button><img id="gImg" alt=""><button class="gn gx" id="gNext" aria-label="Weiter">›</button></div>
-   <div class="gc" id="gCap"></div>
-   <div class="gt" id="gThumbs"></div>
+  <div id="modal-music" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[65] flex items-center justify-center p-3 hidden">
+    <div class="neon-card glossy-reflection max-w-md w-full rounded-xl border border-green-400/60 p-5 max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeMusicModal()" class="absolute right-3 top-3 text-slate-400 hover:text-white bg-brand-black/60 p-1.5 rounded-full border border-green-500/30 z-20">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-3 pr-8">
+        <div class="w-11 h-11 rounded-xl bg-red-500/20 border border-red-400 text-red-300 flex items-center justify-center text-lg flex-shrink-0">
+          <i class="fa-solid fa-music"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 id="music-title" class="text-sm font-bold text-white truncate"></h3>
+          <p id="music-now" class="text-[11px] text-green-300 truncate"></p>
+        </div>
+      </div>
+      <audio id="music-player" controls preload="none" class="w-full mb-3" onended="playTrack(musicIndex + 1)"></audio>
+      <div id="music-list" class="space-y-1.5"></div>
+    </div>
   </div>
- </section>
 
- <section class="win" id="w-wichtig" data-t="ℹ️|Wichtig">
-  <div class="wb">
-   <h2>Wichtig</h2>
-   <div class="box">
-    <b>MovieScout enthält keine Sender, Streams, Listen, Filme oder Abos.</b>
-    <p>Du trägst deine eigenen, legal bezogenen Quellen ein. Updates für MovieScout holt die App selbst.</p>
-   </div>
-  </div>
- </section>
-</div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 
-<div id="start" role="dialog" aria-label="Startmenü">
- <input id="q" type="search" placeholder="Suchen" autocomplete="off" aria-label="Suchen">
- <div id="sl"></div>
-</div>
+  <script>
+    const TEAM_NAME = "IT('s) Possible";
 
-<div id="bar">
- <button class="bb" id="bStart" aria-label="Startmenü"><span class="logo"></span></button>
- <button class="bb" id="bHome" aria-label="Startseite"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></button>
- <button class="bb" id="bBack" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
- <button class="bb" id="bSearch" aria-label="Suchen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
- <div id="tasks"></div>
- <div id="clk"><span id="ct">--:--</span><small id="cd"></small></div>
-</div>
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
 
-<noscript><div class="ns">
- <h1>MovieScout</h1>
- <p>Filme, Serien, Live-TV und Spiele in einer App. Enthält keine Sender, Streams oder Inhalte.</p>
- <p><a href="https://t1p.de/jzpgn">MovieScout laden (APK)</a><br>Code für die Downloader-App: <b>4790706</b></p>
- <p><a href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Anleitung.pdf">Anleitung</a> · <a href="https://github.com/Chrisophy/updates/blob/main/MovieScout-Bilderbuch.pdf">Bilderbuch</a></p>
- <p>by IT('s) Possible</p>
- <p><a href="https://mr-evil1.github.io/kodi-media-repo">https://mr-evil1.github.io/kodi-media-repo</a><br><a href="https://chrisophy.github.io/KSG/buildbauer.html">Buildbauer-Anleitung zum ITs Possible Wizard</a><br><a href="https://chrisophy.github.io/home">https://chrisophy.github.io/home</a></p>
-</div></noscript>
+    function cleanKodiTags(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/\[CR\]/gi, ' ')
+        .replace(/\[\/?(B|I|COLOR|LIGHT|UPPERCASE|LOWERCASE|CAPITALIZE)(\s[^\]]*|=[^\]]*)?\]/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
 
-<script>
-(function(){
-var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var desk=$('#desk'),tasks=$('#tasks'),start=$('#start'),q=$('#q'),sl=$('#sl'),z=10,order=[],n=0;
-var small=function(){return window.matchMedia('(max-width:820px),(max-height:779px)').matches};
-var wins={};
-$$('.win').forEach(function(el){
- var id=el.id.slice(2),p=el.getAttribute('data-t').split('|');
- var h=document.createElement('div');h.className='wh';
- h.innerHTML='<span class="t"></span><button class="wx" aria-label="Schließen">✕</button>';
- $('.t',h).textContent=p[0]+'  '+p[1];
- el.insertBefore(h,el.firstChild);
- wins[id]={el:el,ico:p[0],title:p[1],task:null};
- $('.wx',h).onclick=function(){closeW(id)};
- el.addEventListener('pointerdown',function(){front(id)});
- drag(el,h);
-});
-function drag(el,h){
- var sx,sy,ox,oy,on=false;
- h.addEventListener('pointerdown',function(e){
-  if(small()||e.target.closest('.wx'))return;
-  on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;h.setPointerCapture(e.pointerId);h.style.cursor='grabbing';
- });
- h.addEventListener('pointermove',function(e){
-  if(!on)return;
-  var mx=desk.clientWidth-el.offsetWidth,my=desk.clientHeight-60;
-  el.style.left=Math.max(0,Math.min(mx,ox+e.clientX-sx))+'px';
-  el.style.top=Math.max(0,Math.min(my,oy+e.clientY-sy))+'px';
- });
- var end=function(){on=false;h.style.cursor=''};
- h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
-}
-function front(id){
- var w=wins[id];w.el.style.zIndex=++z;
- order=order.filter(function(x){return x!==id});order.push(id);
- $$('.task').forEach(function(t){t.classList.toggle('act',t.getAttribute('data-id')===id)});
-}
-function openW(id){
- var w=wins[id];closeStart();
- if(!w.el.classList.contains('open')){
-  w.el.classList.add('open');
-  if(!small()){
-   var x=Math.max(10,Math.round((desk.clientWidth-w.el.offsetWidth)/2)+120-(n%4)*0)+(n%4)*28,y=24+(n%4)*28;
-   n++;
-   w.el.style.left=Math.min(x,Math.max(0,desk.clientWidth-w.el.offsetWidth))+'px';
-   w.el.style.top=y+'px';
-  }
-  var t=document.createElement('button');t.className='task';t.setAttribute('data-id',id);t.textContent=w.ico;t.title=w.title;t.setAttribute('aria-label',w.title);
-  t.onclick=function(){if(order[order.length-1]===id)closeW(id);else front(id)};
-  tasks.appendChild(t);w.task=t;
- }
- front(id);
- if(id==='video'){var vv=document.getElementById('vid');try{var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}}
- var f=$('.wx',w.el);if(f)f.focus({preventScroll:true});
- if(id==='musik'){var tr=$('.tr',w.el);if(tr)tr.focus({preventScroll:true})}
-}
-function closeW(id){
- var w=wins[id];if(id==='video'){var v=document.getElementById('vid');if(v)v.pause()}
- if(id==='musik'){var au=document.getElementById('aud');if(au)au.pause()}w.el.classList.remove('open');
- if(w.task){w.task.remove();w.task=null}
- order=order.filter(function(x){return x!==id});
- if(order.length)front(order[order.length-1]);
- var ic=$('.ic[data-w="'+id+'"],.vbtn[data-w="'+id+'"]');if(ic)ic.focus({preventScroll:true});
-}
-function closeAll(){Object.keys(wins).forEach(function(i){if(wins[i].el.classList.contains('open'))closeW(i)});closeStart()}
-function openStart(focus){
- start.classList.add('open');$('#bStart').classList.add('on');
- q.value='';filter();if(focus)q.focus();
-}
-function closeStart(){start.classList.remove('open');$('#bStart').classList.remove('on')}
-var items=[
- {t:'MovieScout laden',s:'APK herunterladen',i:'⬇',c:'t-red',h:$('[data-n=dl]').getAttribute('href')},
- {t:'Anleitung',s:'Schritt für Schritt (PDF)',i:'📘',c:'t-blue',h:$('[data-n=anleitung]').getAttribute('href'),b:1},
- {t:'Bilderbuch',s:'Ein Bild pro Seite (PDF)',i:'🖼',c:'t-pur',h:$('[data-n=bilderbuch]').getAttribute('href'),b:1},
- {t:'Video',s:'Kurz vorgestellt',i:'▶',c:'t-pink',w:'video'},
- {t:'QR-Code',s:'MovieScout per Handy laden',i:'🔳',c:'t-grn',w:'qr'},
- {t:'Musik',s:'Eigene Titel anhören',i:'🎵',c:'t-cyan',w:'musik'},
- {t:'Das kann MovieScout',s:'Alle Funktionen',i:'✨',c:'t-teal',w:'funk'},
- {t:'In 5 Schritten',s:'Schnellstart',i:'🚀',c:'t-org',w:'start'},
- {t:'Screenshots',s:'So sieht es aus',i:'📷',c:'t-grn',w:'shot'},
- {t:'Wichtig',s:'Bitte lesen',i:'ℹ️',c:'t-yel',w:'wichtig'}
-];
-items.forEach(function(it){
- var e=document.createElement(it.h?'a':'button');e.className='si';
- if(it.h){e.href=it.h;if(it.b){e.target='_blank';e.rel='noopener'}}else e.onclick=function(){openW(it.w)};
- e.innerHTML='<span class="tile '+it.c+'">'+it.i+'</span><span><b></b><small></small></span>';
- $('b',e).textContent=it.t;$('small',e).textContent=it.s;e.setAttribute('data-k',(it.t+' '+it.s).toLowerCase());
- sl.appendChild(e);
-});
-function filter(){var v=q.value.trim().toLowerCase();$$('.si').forEach(function(e){e.classList.toggle('no',v&&e.getAttribute('data-k').indexOf(v)<0)})}
-q.addEventListener('input',filter);
-q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=$('.si:not(.no)');if(f)f.click()}else if(e.key==='ArrowDown'){var f2=$('.si:not(.no)');if(f2){e.preventDefault();f2.focus()}}});
-sl.addEventListener('keydown',function(e){
- if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
- var l=$$('.si:not(.no)'),i=l.indexOf(document.activeElement);if(i<0)return;
- e.preventDefault();
- if(e.key==='ArrowUp'&&i===0){q.focus();return}
- var j=e.key==='ArrowDown'?Math.min(l.length-1,i+1):i-1;l[j].focus();
-});
-$$('.ic[data-w],.vbtn[data-w]').forEach(function(b){b.onclick=function(){openW(b.getAttribute('data-w'))}});
-$('#bStart').onclick=function(){start.classList.contains('open')?closeStart():openStart(false)};
-$('#bSearch').onclick=function(){openStart(true)};
-$('#bHome').onclick=closeAll;
-function back(){
- if(start.classList.contains('open')){closeStart();return}
- if(order.length)closeW(order[order.length-1]);
-}
-$('#bBack').onclick=back;
-document.addEventListener('keydown',function(e){
- if(e.key==='Escape'||e.key==='Backspace'&&!/INPUT/.test(document.activeElement.tagName)||e.key==='GoBack'){e.preventDefault();back();return}
- var a=document.activeElement;
- if(!a||!a.classList||!a.classList.contains('ic'))return;
- var d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!d)return;
- e.preventDefault();
- var r=a.getBoundingClientRect(),best=null,bs=1e9;
- $$('.ic').forEach(function(o){
-  if(o===a)return;var p=o.getBoundingClientRect(),dx=p.left-r.left,dy=p.top-r.top;
-  var along=dx*d[0]+dy*d[1],across=Math.abs(dx*d[1])+Math.abs(dy*d[0]);
-  if(along<=4)return;var s=along+across*2;if(s<bs){bs=s;best=o}
- });
- if(best)best.focus();
-});
-document.addEventListener('pointerdown',function(e){
- if(start.classList.contains('open')&&!e.target.closest('#start')&&!e.target.closest('#bStart')&&!e.target.closest('#bSearch'))closeStart();
-});
-var MB='https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/';
-var MU=[
- {t:'Mach dein eigenes Licht',f:'01. IT(\u2018s) Possible - Mach dein eigenes Licht.mp3'},
- {t:'Mach dein eigenes Licht (Remix)',f:"02. IT('s) Possible - Mach dein eigenes Licht (Remix).mp3"},
- {t:'Dein Skin',f:"03. IT('s) Possible - Dein Skin.mp3"},
- {t:'Tournee la cl',f:"04. IT('s) Possible - Tournee la cl.mp3"},
- {t:'Das Team',f:"05. IT('s) Possible - Das Team.mp3"},
- {t:'Mein Code',f:"06. IT('s) Possible - Mein Code.mp3"}
-];
-var mi=-1,aud=$('#aud'),mList=$('#mList'),mNow=$('#mNow');
-function mMark(){
- $$('.tr',mList).forEach(function(b,k){b.classList.toggle('on',k===mi)});
- mNow.textContent=mi<0?'Bitte einen Titel wählen':'▶ '+MU[mi].t;
-}
-function mPlay(i){
- mi=(i+MU.length)%MU.length;aud.src=MB+encodeURIComponent(MU[mi].f);
- try{var pr=aud.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}
- mMark();
-}
-MU.forEach(function(m,i){
- var b=document.createElement('button');b.className='tr';b.innerHTML='<span class="n"></span><span class="tt"></span>';
- $('.n',b).textContent=i+1;$('.tt',b).textContent=m.t;
- b.onclick=function(){mPlay(i)};mList.appendChild(b);
-});
-aud.addEventListener('ended',function(){mPlay(mi+1)});
-aud.addEventListener('error',function(){if(mi>=0)mNow.textContent='Titel lässt sich nicht laden: '+MU[mi].t});
-$('#mPrev').onclick=function(){mPlay(mi<0?0:mi-1)};
-$('#mNext').onclick=function(){mPlay(mi+1)};
-mList.addEventListener('keydown',function(e){
- if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
- var l=$$('.tr',mList),i=l.indexOf(document.activeElement);if(i<0)return;
- e.preventDefault();
- if(e.key==='ArrowDown'&&i<l.length-1)l[i+1].focus();
- else if(e.key==='ArrowUp'&&i>0)l[i-1].focus();
- else if(e.key==='ArrowUp')$('#mNext').focus();
-});
-var GAL=[
- {s:'./entdecken-tv.jpg',t:'Entdecken am Fernseher'},
- {s:'./entdecken-handy.jpg',t:'Entdecken am Handy'},
- {s:'./desktop.jpg',t:'Desktop-Look mit Startleiste'},
- {s:'./fern.jpg',t:'Handy als Fernbedienung'},
- {s:'./desktop-looks.jpg',t:'Desktop-Looks: Klassik 95, Minze, Himbeere, Konsole'},
- {s:'./MovieScout-hoch.jpg',t:'Startmenü am Handy (hochkant)'},
- {s:'./MovieScout-quer.jpg',t:'Startmenü am Handy (quer)'}
-];
-var gi=0,gImg=$('#gImg'),gCap=$('#gCap'),gTh=$('#gThumbs');
-GAL.forEach(function(g,i){var b=document.createElement('button');b.setAttribute('aria-label',g.t);var im=document.createElement('img');im.loading='lazy';im.alt='';im.src=g.s;b.appendChild(im);b.onclick=function(){gShow(i)};gTh.appendChild(b)});
-function gShow(i){
- gi=(i+GAL.length)%GAL.length;gImg.src=GAL[gi].s;gImg.alt=GAL[gi].t;gCap.textContent=GAL[gi].t+'  ('+(gi+1)+'/'+GAL.length+')';
- $$('button',gTh).forEach(function(b,k){b.classList.toggle('on',k===gi)});
-}
-$('#gPrev').onclick=function(){gShow(gi-1)};$('#gNext').onclick=function(){gShow(gi+1)};
-gShow(0);
-document.addEventListener('keydown',function(e){
- if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
- if(!wins.shot.el.classList.contains('open')||order[order.length-1]!=='shot')return;
- e.preventDefault();gShow(gi+(e.key==='ArrowRight'?1:-1));
-});
-function clock(){
- var d=new Date(),p=function(x){return x<10?'0'+x:x};
- $('#ct').textContent=p(d.getHours())+':'+p(d.getMinutes());
- $('#cd').textContent=p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear();
-}
-clock();setInterval(clock,15000);
-window.addEventListener('resize',function(){
- Object.keys(wins).forEach(function(i){var e=wins[i].el;if(!small()&&e.classList.contains('open')&&!e.style.left){e.style.left='40px';e.style.top='24px'}});
-});
-var first=$('.ic');if(first&&!/Android|Mobi/i.test(navigator.userAgent))first.focus({preventScroll:true});
-})();
-</script>
+    const MANUAL_PROJECTS = [
+      {
+        id: 'proj-kodme',
+        title: TEAM_NAME + ' – Kodi für Android',
+        developer: TEAM_NAME,
+        version: '2026.12.10',
+        date: '2026-12-10',
+        image: 'https://raw.githubusercontent.com/Chrisophy/kodi-media/main/preview/kodi-media.png',
+        desc: 'Eine deutsche Kodi-Version mit eigenem Namen, eigenen Bildern und den Addons aus unserem Team. Jeder kann sich seine eigene APK in der Cloud bauen lassen, ganz ohne Technik-Wissen und ohne Token.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: 'https://chrisophy.github.io/kodi-media',
+        trailerUrl: '',
+        tags: ['Android', 'Kodi', 'Builds', 'Addons', 'Fork']
+      },    
+      {
+        id: 'proj-musik',
+        title: TEAM_NAME + ' – Musik',
+        developer: TEAM_NAME,
+        version: '6 Songs',
+        date: '2026-12-10',
+        image: '',
+        desc: 'Unsere eigenen Songs von ' + TEAM_NAME + ' zum Anhören und Herunterladen als MP3.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: '',
+        trailerUrl: '',
+        tags: ['Musik', 'MP3', 'Songs'],
+        tracks: [
+          {
+                    "title": "Mach dein eigenes Licht",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/01.%20IT%28%E2%80%98s%29%20Possible%20-%20Mach%20dein%20eigenes%20Licht.mp3"
+          },
+          {
+                    "title": "Mach dein eigenes Licht (Remix)",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/02.%20IT%28%27s%29%20Possible%20-%20Mach%20dein%20eigenes%20Licht%20%28Remix%29.mp3"
+          },
+          {
+                    "title": "Dein Skin",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/03.%20IT%28%27s%29%20Possible%20-%20Dein%20Skin.mp3"
+          },
+          {
+                    "title": "Tournee la cl",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/04.%20IT%28%27s%29%20Possible%20-%20Tournee%20la%20cl.mp3"
+          },
+          {
+                    "title": "Das Team",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/05.%20IT%28%27s%29%20Possible%20-%20Das%20Team.mp3"
+          },
+          {
+                    "title": "Mein Code",
+                    "url": "https://raw.githubusercontent.com/Chrisophy/musik/main/mp3/06.%20IT%28%27s%29%20Possible%20-%20Mein%20Code.mp3"
+          }
+]
+      },
+      {
+        id: 'proj-deezer',
+        title: 'Deezer Visual',
+        developer: 'mr-evil1',
+        version: '2026.11.13.4',
+        date: '2026-11-13',
+        image: 'https://www.dropbox.com/scl/fi/gxwyd76js56h81tmqarvi/deezervisual.jpg?rlkey=j1kc78ylmbvbz7ikg0gusxlxk&st=id7cv992&dl=1',
+        generatedImage: '',
+        fanartJpg: '',
+        fanartPng: '',
+        desc: 'Deezer Visual by mr-evil1. Suche und entdecke Musik. Erstelle deine Playlists, lade dir Musik für den offline Betrieb. Wechsel das Design in deiner Lieblingsfarbe. Singt mit und macht einen Karaoke Abend.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: 'https://www.dropbox.com/scl/fi/6bdqi9ayikjtqpsrwrhsp/DeezerVisual.4.0.apk?rlkey=7ho5lkjt97s9v4dofw8zaqpjn&st=cqwcy8s1&dl=1',
+        htmlUrl: '',
+        trailerUrl: 'https://www.dropbox.com/scl/fi/92utqt3eay1w8xgkzn8kt/4_5989842746272128578.mp4?rlkey=p7p99kaect7362l2u8vgjdf53&st=cvsv89am&raw=1',
+        tags: ['Musik', 'App']
+      },
+      {
+        id: 'proj-buildbauer',
+        title: 'Buildbauer',
+        developer: 'mr-evil1',
+        version: '2026.11.11',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/KSG/refs/heads/main/buildbauer.png',
+        generatedImage: '',
+        fanartJpg: '',
+        fanartPng: '',
+        desc: 'Diese Anleitung führt durch Installation, Build-Erstellung, Veröffentlichung, Build-Listen, die zentrale Datei itspossible.json, Wartung, FTP und Fehlerbehebung. Alle Beispiele sind Kopiervorlagen. Der Wizard bleibt nach einer Build-Installation erhalten.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: 'https://chrisophy.github.io/KSG/buildbauer.html',
+        trailerUrl: '',
+        tags: ['Kodi', 'Build', 'Wizard', 'Anleitung', 'Addon']
+      },    
+      {
+        id: 'proj-kmr',
+        title: 'Kodi Media Repository',
+        developer: 'mr-evil1',
+        version: '2026',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/repository.kodi.media/kodi-media.jpg',
+        generatedImage: '',
+        fanartJpg: '',
+        fanartPng: '',
+        desc: 'Beste Repository. Hier findet du die besten Kodi Addons',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: 'https://mr-evil1.github.io/kodi-media-repo/',
+        trailerUrl: '',
+        tags: ['Kodi', 'Repo', 'Repository']
+      },    
+      {
+        id: 'plugin.video.gezkino',
+        title: '[GEZ] KiNO',
+        developer: 'zusatzmetall, Kato14, mr-evil1, Kangool',
+        version: '2026.10.19',
+        date: '2026-10-19',
+        image: 'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/plugin.video.gezkino/media/icon.png',
+        iconJpg: 'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/plugin.video.gezkino/icon.png',
+        resourcesPng: 'https://raw.githubusercontent.com/Chrisophy/GEZ-KiNO/refs/heads/main/resources/icon.png',
+        desc: 'Entdecke eine kuratierte Auswahl an Spielfilmen, sortiert nach Genres, Jahren oder Bewertungen und bietet eine übersichtliche, benutzerfreundliche Oberfläche.',
+        downloads: 0,
+        kodiUrl: 'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/plugin.video.gezkino/plugin.video.gezkino-2026.10.19.zip',
+        apkUrl: 'https://github.com/Chrisophy/GEZ-KiNO/releases/download/GEZv/GEZ.KiNO.apk',
+        htmlUrl: 'https://chrisophy.github.io/GEZ-KiNO/',
+        trailerUrl: '',
+        tags: ['Kodi', 'video']
+      },
+      {
+        id: 'proj-stimmung',
+        title: 'Stimmungs-Tagebuch',
+        developer: 'zusatzmetall',
+        version: 'v1.0.6',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/Stimmung/refs/heads/main/icons/icon-512x512.png',
+        desc: 'Die Hauptfunktion der App ist die einfache und schnelle Erfassung und Nachverfolgung Ihres emotionalen und körperlichen Zustands über den Tag und über die Zeit.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: 'https://github.com/Chrisophy/Stimmung/releases/download/002/Tagebuch.apk',
+        htmlUrl: 'https://chrisophy.github.io/Stimmung',
+        trailerUrl: '',
+        tags: ['Stimmung', 'App', 'Tagebuch']
+      },
+      {
+        id: 'proj-ksg',
+        title: 'Kodi Addon & Skin Generator',
+        developer: 'zusatzmetall',
+        version: 'v9.1 Pro',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/KSG/refs/heads/main/KSG.png',
+        desc: 'Baue dein eigenes Kodi-Video-Addon mit individuellem Vollbild-Menü, einen kompletten Kodi-Skin oder ein Menü um ein vorhandenes Addon – ohne eine Zeile Code zu schreiben.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: 'https://chrisophy.github.io/KSG/',
+        trailerUrl: 'https://www.dropbox.com/scl/fi/4gnhy4gv9ql35b0fi3v9p/ksg.mp4?rlkey=lt1m0sik3hvi644ygo01l67mg&st=m59vf498&raw=1',
+        tags: ['Kodi', 'Skin', 'Addon', 'Design']
+      },
+      {
+        id: 'proj-news',
+        title: 'Nachrichten rund um Düsseldorf',
+        developer: 'zusatzmetall',
+        version: '2026.12.05',
+        date: '2026-12-05',
+        image: 'https://raw.githubusercontent.com/Chrisophy/news/refs/heads/main/icon-512.png',
+        desc: 'Freie & gefilterte Nachrichten aus Düsseldorf, Kaarst, Kempen, Krefeld, Meerbusch, Mönchengladbach, Neuss, Viersen und Willich.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: '',
+        htmlUrl: 'https://chrisophy.github.io/news',
+        trailerUrl: '',
+        tags: ['Nachrichten']
+      },      
+      {
+        id: 'proj-wetter',
+        title: 'Wetter',
+        developer: 'zusatzmetall',
+        version: 'v1.0',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/Wetter/refs/heads/main/7133364.png',
+        desc: 'Wetterbericht minimal',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: 'https://github.com/Chrisophy/Wetter/raw/refs/heads/main/Wetter.apk',
+        htmlUrl: 'https://chrisophy.github.io/Wetter/',
+        trailerUrl: '',
+        tags: ['Wetter', 'App']
+      },
+      {
+        id: 'proj-stb',
+        title: 'ShutTheBox',
+        developer: 'zusatzmetall',
+        version: 'v6.0.0',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/ShutTheBox/refs/heads/main/shut.jpg',
+        desc: 'Würfelspiel, Klappbrett bzw. Shut The Box.',
+        downloads: 0,
+        kodiUrl: 'https://github.com/Chrisophy/ShutTheBox/raw/refs/heads/main/game.shut.zip',
+        apkUrl: 'https://github.com/Chrisophy/ShutTheBox/raw/refs/heads/main/ShutTheBox.apk',
+        htmlUrl: 'https://chrisophy.github.io/ShutTheBox/',
+        trailerUrl: '',
+        tags: ['Spiel', 'Klappbrett', 'ShutTheBox']
+      },
+      {
+        id: 'proj-moviescoutapk',
+        title: 'MovieScout APK',
+        developer: 'zusatzmetall',
+        version: 'v2.42.6',
+        date: '2026-11-12',
+        image: 'https://raw.githubusercontent.com/Chrisophy/updates/refs/heads/main/MovieScout.jpg',
+        desc: 'Dein neues Streaming und Android Erlebnis. Kodi-Scraper ohne Kodi: eine Oberfläche für Browser und Android, dazu eine kleine Python-Engine.',
+        downloads: 0,
+        kodiUrl: '',
+        apkUrl: 'https://www.dropbox.com/scl/fi/flqxx37n848j51yonooso/MovieScout.apk?rlkey=0zcjslenfmhzvr7oq4imdkqaq&st=ifwk4c93&dl=1',
+        htmlUrl: '',
+        trailerUrl: 'https://www.dropbox.com/scl/fi/amjs8vabr89zkqlb5fobb/mscout.mp4?rlkey=hoh1j8tzq4p9gulqdlh84kfr1&st=csd4k9nj&raw=1',
+        tags: ['Kodi', 'Launcher', 'App', 'Filme', 'Serien', 'Live-TV'],
+        extraLinks: [
+          { label: 'Legale Scraper', url: 'https://github.com/Chrisophy/scraper', icon: 'fa-code' },
+          { label: 'Gadgets', url: 'https://github.com/Chrisophy/gadgets', icon: 'fa-microchip' },
+          { label: 'Spiele', url: 'https://github.com/Chrisophy/spiele', icon: 'fa-gamepad' },
+          { label: 'Gadgets & Spiele', url: 'https://github.com/Chrisophy/gadgets1', icon: 'fa-puzzle-piece' },
+          { label: 'Scraper (Alle)', url: 'https://github.com/Chrisophy/scraper1', icon: 'fa-database' }
+        ]
+      }
+    ];
+
+    const KODI_ADDON_IDS = [
+      'plugin.program.ftp',
+      'plugin.program.itspossiblewizard',
+      'plugin.video.alpenrammler',
+      'plugin.video.atvdownloader',
+      'plugin.video.bilddenews',
+      'plugin.video.bubblebobble',
+      'plugin.video.deezer',
+      'plugin.video.exploreorg',
+      'plugin.video.expressnews',
+      'plugin.video.gezkino',
+      'plugin.video.gitplayger',
+      'plugin.video.gluecksrad',
+      'plugin.video.iptvmaster',
+      'plugin.video.kidstube',
+      'plugin.video.kodi.newpipe',
+      'plugin.video.kodidesktop',
+      'plugin.video.livecams',
+      'plugin.video.megakino',
+      'plugin.video.moviescout',
+      'plugin.video.multistream',
+      'plugin.video.multitrailer',
+      'plugin.video.netzkino',
+      'plugin.video.plexfree',
+      'plugin.video.plutotv',
+      'plugin.video.rtlplus',
+      'plugin.video.stbplus',
+      'plugin.video.telegramscraper',
+      'plugin.video.tube8porn',
+      'plugin.video.vav',
+      'plugin.video.vavooto',
+      'plugin.video.vodkool',
+      'plugin.video.werwirdmillionaer',
+      'repository.kodi.media',
+      'script.itspossible.tool',
+      'script.module.certifi',
+      'script.module.chardet',
+      'script.module.cloudrequest',
+      'script.module.cloudscraper',
+      'script.module.httpx',
+      'script.module.idna',
+      'script.module.inputstreamhelper',
+      'script.module.kodi-six',
+      'script.module.py7zr',
+      'script.module.pyqrcode',
+      'script.module.requests',
+      'script.module.resolveurl',
+      'script.module.six',
+      'script.module.unlock',
+      'script.module.urllib3',
+      'script.unlock.moviescout',
+      'script.ydkj.quiz',
+      'service.htmlremote',
+      'skin.its.possible',
+      'script.megastalker'
+    ];
+
+    let projects = [];
+    let currentCategory = 'all';
+    let searchTerm = '';
+    let currentSort = 'stars';
+
+    const REPO_BASE_URL = 'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/main/';
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadRepoAddons();
+      renderToplist();
+      updateStats();
+    });
+
+    async function loadRepoAddons() {
+      const storedStars = JSON.parse(localStorage.getItem('IT_POSSIBLE_USER_STARS') || '{}');
+      const storedDownloads = JSON.parse(localStorage.getItem('IT_POSSIBLE_USER_DOWNLOADS') || '{}');
+      let combined = [...MANUAL_PROJECTS];
+
+      document.getElementById('repo-status').innerText = 'Check...';
+
+      for (let id of KODI_ADDON_IDS) {
+        if (combined.some(p => p.id === id)) continue;
+
+        try {
+          const xmlUrl = `${REPO_BASE_URL}${id}/addon.xml`;
+          const res = await fetch(xmlUrl);
+          if (!res.ok) continue;
+          const xmlText = await res.text();
+
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+          const addonNode = xmlDoc.getElementsByTagName('addon')[0];
+          if (!addonNode) continue;
+
+          const version = addonNode.getAttribute('version') || '1.0.0';
+          let name = cleanKodiTags(addonNode.getAttribute('name') || id);
+          
+          let developer = 'mr-evil1';
+          if (addonNode.hasAttribute('provider-name')) {
+            developer = cleanKodiTags(addonNode.getAttribute('provider-name'));
+          } else if (addonNode.hasAttribute('provider_name')) {
+            developer = cleanKodiTags(addonNode.getAttribute('provider_name'));
+          } else {
+            const providerNode = xmlDoc.getElementsByTagName('provider_name')[0] || xmlDoc.getElementsByTagName('author')[0];
+            if (providerNode && providerNode.textContent) {
+              developer = cleanKodiTags(providerNode.textContent);
+            }
+          }
+
+          let desc = '';
+          const summaryNode = addonNode.getElementsByTagName('summary')[0];
+          const descNode = addonNode.getElementsByTagName('description')[0];
+          if (descNode && descNode.textContent) {
+            desc = cleanKodiTags(descNode.textContent);
+          } else if (summaryNode && summaryNode.textContent) {
+            desc = cleanKodiTags(summaryNode.textContent);
+          }
+
+          let primaryIcon = `${REPO_BASE_URL}${id}/icon.png`;
+          if (id === 'repository.kodi.media') {
+            primaryIcon = `${REPO_BASE_URL}${id}/kodi-media.jpg`;
+          } else if (id === 'plugin.video.megakino') {
+            primaryIcon = `${REPO_BASE_URL}${id}/resources/media/icon.png`;
+          } else if (id === 'plugin.video.gezkino') {
+            primaryIcon = `${REPO_BASE_URL}${id}/media/icon.png`;
+          }
+
+          const zipUrl = `${REPO_BASE_URL}${id}/${id}-${version}.zip`;
+
+          combined.push({
+            id: id,
+            title: name,
+            developer: developer,
+            version: version,
+            date: version,
+            image: primaryIcon,
+            iconJpg: `${REPO_BASE_URL}${id}/icon.jpg`,
+            resourcesPng: `${REPO_BASE_URL}${id}/resources/icon.png`,
+            resourcesJpg: `${REPO_BASE_URL}${id}/resources/icon.jpg`,
+            mediaPng: `${REPO_BASE_URL}${id}/resources/media/icon.png`,
+            mediaJpg: `${REPO_BASE_URL}${id}/resources/media/icon.jpg`,
+            fanartJpg: `${REPO_BASE_URL}${id}/fanart.jpg`,
+            fanartPng: `${REPO_BASE_URL}${id}/fanart.png`,
+            generatedImage: `${REPO_BASE_URL}_generated_assets/${id}.png`,
+            desc: desc || 'Keine Beschreibung hinterlegt.',
+            downloads: 0,
+            kodiUrl: zipUrl,
+            apkUrl: '',
+            htmlUrl: '',
+            trailerUrl: '',
+            tags: ['Kodi', id.split('.')[1] || 'Addon']
+          });
+        } catch (e) {
+          console.warn(`Konnte addon.xml für ${id} nicht laden`, e);
+        }
+      }
+
+      document.getElementById('repo-status').innerText = 'ONLINE';
+
+      projects = combined.map((item, index) => ({
+        ...item,
+        title: cleanKodiTags(item.title),
+        desc: cleanKodiTags(item.desc),
+        developer: cleanKodiTags(item.developer),
+        originalIndex: index,
+        userStars: storedStars[item.id] !== undefined ? storedStars[item.id] : 0,
+        downloads: storedDownloads[item.id] !== undefined ? storedDownloads[item.id] : 0
+      }));
+    }
+
+    function changeStars(id, delta) {
+      const item = projects.find(p => p.id === id);
+      if (!item) return;
+
+      item.userStars = Math.max(0, (item.userStars || 0) + delta);
+
+      let storedStars = JSON.parse(localStorage.getItem('IT_POSSIBLE_USER_STARS') || '{}');
+      if (item.userStars > 0) {
+        storedStars[id] = item.userStars;
+      } else {
+        delete storedStars[id];
+      }
+      localStorage.setItem('IT_POSSIBLE_USER_STARS', JSON.stringify(storedStars));
+
+      renderToplist();
+      showToast(`Sterne für "${item.title}": ${item.userStars} ⭐`);
+    }
+
+    function updateStats() {
+      document.getElementById('stat-count').innerText = projects.length;
+      const totalDl = projects.reduce((acc, item) => acc + (item.downloads || 0), 0);
+      document.getElementById('stat-downloads').innerText = totalDl.toLocaleString('de-DE');
+    }
+
+    function handleSearch() {
+      searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+      document.getElementById('clear-search').classList.toggle('hidden', searchTerm === '');
+      renderToplist();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchTerm = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderToplist();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        if (tab.dataset.cat === cat) {
+          tab.className = 'cat-tab glossy-button active px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-green-400 bg-green-500/20 text-green-300 shadow-[0_0_10px_rgba(34, 197, 94,0.2)]';
+        } else {
+          tab.className = 'cat-tab glossy-button px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap border border-slate-800 bg-brand-card/90 text-slate-300 hover:text-white';
+        }
+      });
+      renderToplist();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      searchTerm = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      setCategory('all');
+    }
+
+    function matchesCategory(item, cat) {
+      if (cat === 'all') return true;
+      const id = item.id.toLowerCase();
+      if (cat === 'plugin.video' && id.startsWith('plugin.video')) return true;
+      if (cat === 'script' && id.startsWith('script.')) return true;
+      if (cat === 'service' && (id.startsWith('service.') || id.startsWith('plugin.program'))) return true;
+      if (cat === 'repository' && id.startsWith('repository.')) return true;
+      if (cat === 'android' && item.apkUrl && item.apkUrl.trim() !== '') return true;
+      if (cat === 'music' && ((item.tracks && item.tracks.length) || (item.tags && item.tags.includes('Musik')))) return true;
+      if (cat === 'web' && (item.htmlUrl && item.htmlUrl.trim() !== '' || (item.extraLinks && item.extraLinks.length > 0))) return true;
+      return false;
+    }
+
+    function renderToplist() {
+      const grid = document.getElementById('toplist-grid');
+      const spotlight = document.getElementById('spotlight-container');
+      const emptyState = document.getElementById('empty-state');
+      currentSort = document.getElementById('sort-select').value;
+
+      let filtered = projects.filter(item => {
+        if (!matchesCategory(item, currentCategory)) return false;
+
+        if (searchTerm) {
+          const matchTitle = item.title.toLowerCase().includes(searchTerm);
+          const matchDesc = item.desc.toLowerCase().includes(searchTerm);
+          const matchDev = item.developer && item.developer.toLowerCase().includes(searchTerm);
+          const matchTag = item.tags && item.tags.some(t => t.toLowerCase().includes(searchTerm));
+          if (!matchTitle && !matchDesc && !matchDev && !matchTag) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (currentSort === 'stars') {
+          if (b.userStars !== a.userStars) return b.userStars - a.userStars;
+          return a.originalIndex - b.originalIndex;
+        }
+        if (currentSort === 'default') return a.originalIndex - b.originalIndex;
+        
+        if (currentSort === 'newest') {
+          const parseVersionDate = (dateStr) => {
+            if (!dateStr) return 0;
+            const matches = dateStr.match(/(\d{4})[.\-](\d{2})[.\-](\d{2})(?:[.\-](\d+))?/);
+            if (matches) {
+              const year = matches[1];
+              const month = matches[2];
+              const day = matches[3];
+              const sub = matches[4] ? matches[4].padStart(2, '0') : '00';
+              return parseInt(`${year}${month}${day}${sub}`, 10);
+            }
+            const d = new Date(dateStr.replace(/\./g, '-'));
+            return isNaN(d) ? 0 : d.getTime();
+          };
+
+          return parseVersionDate(b.date) - parseVersionDate(a.date);
+        }
+
+        if (currentSort === 'downloads') return b.downloads - a.downloads;
+        if (currentSort === 'alpha') return a.title.localeCompare(b.title);
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        spotlight.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      let gridItems = filtered;
+
+      if (filtered.length > 0 && (currentSort === 'stars' || currentSort === 'default') && !searchTerm) {
+        const topItem = filtered[0];
+
+        spotlight.innerHTML = `
+          <div class="neon-card glossy-reflection rounded-xl p-4 border border-green-400 bg-gradient-to-r from-brand-card via-brand-gloss to-brand-card relative overflow-hidden shadow-[0_0_20px_rgba(34, 197, 94,0.2)]">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-full sm:w-1/3 h-32 rounded-lg overflow-hidden border border-green-500/40 relative flex items-center justify-center bg-brand-black cursor-pointer group" onclick="openLightbox('${topItem.id}')">
+                <div class="absolute top-2.5 left-2.5 z-20">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-display tracking-wider border shadow bg-gradient-to-r from-orange-400 to-orange-500 text-black font-black border-orange-300 shadow-[0_0_8px_rgba(249,115,22,0.4)]">👑 #1 TOP</span>
+                </div>
+                ${generateThumbnailHTML(topItem)}
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-green-300 text-xs font-bold gap-1">
+                  <i class="fa-solid fa-expand"></i> Vergrößern
+                </div>
+              </div>
+              <div class="w-full sm:w-2/3 flex flex-col justify-between space-y-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="text-[11px] text-green-300 font-semibold"><i class="fa-solid fa-code-merge mr-1"></i>Dev: ${esc(topItem.developer || TEAM_NAME)}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">${esc(topItem.title)}</h3>
+                  <p class="text-slate-300 text-xs mt-1 line-clamp-2">${esc(topItem.desc)}</p>
+                </div>
+
+                <div class="flex items-center gap-2 py-0.5">
+                  <span class="text-[11px] text-slate-400">Sterne:</span>
+                  <div class="flex items-center bg-brand-black/80 border border-green-500/30 rounded-lg px-2 py-0.5 gap-2">
+                    <button onclick="changeStars('${topItem.id}', -1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-green-300 flex items-center justify-center text-xs font-bold">-</button>
+                    <span class="text-orange-400 font-bold text-xs"><i class="fa-solid fa-star mr-1"></i>${topItem.userStars}</span>
+                    <button onclick="changeStars('${topItem.id}', 1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-green-300 flex items-center justify-center text-xs font-bold">+</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-green-500/20">
+                  <div class="text-[11px] text-slate-400">
+                    <span><i class="fa-solid fa-download text-green-400 mr-1"></i><strong class="text-white">${topItem.downloads}</strong> DLs</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${topItem.trailerUrl ? `<button onclick="openTrailerModal('${topItem.id}')" class="glossy-button px-2.5 py-1.5 bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold rounded-lg flex items-center gap-1"><i class="fa-solid fa-play"></i> Trailer</button>` : ''}
+                    ${topItem.tracks ? `<button onclick="openMusicModal('${topItem.id}')" class="glossy-button px-2.5 py-1.5 bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold rounded-lg flex items-center gap-1"><i class="fa-solid fa-music"></i> Anhören</button>` : ''}
+                    ${topItem.kodiUrl ? `<button onclick="triggerDownload('${topItem.id}', 'kodi')" class="glossy-button px-2.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold rounded-lg flex items-center gap-1"><i class="fa-solid fa-cube"></i> Kodi</button>` : ''}
+                    ${topItem.apkUrl ? `<button onclick="triggerDownload('${topItem.id}', 'apk')" class="glossy-button px-2.5 py-1.5 bg-green-600 hover:bg-green-500 text-white text-[11px] font-bold rounded-lg flex items-center gap-1"><i class="fa-brands fa-android"></i> APK</button>` : ''}
+                    ${topItem.htmlUrl ? `<a href="${topItem.htmlUrl}" target="_blank" onclick="trackClick('${topItem.id}')" class="glossy-button px-2.5 py-1.5 bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold rounded-lg flex items-center gap-1"><i class="fa-solid fa-globe"></i> Web</a>` : ''}
+                    <button onclick="openDetailModal('${topItem.id}')" class="px-2 py-1.5 bg-slate-800 text-slate-300 text-[11px] font-bold rounded-lg">Details</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        gridItems = filtered.slice(1);
+      } else {
+        spotlight.innerHTML = '';
+      }
+
+      grid.innerHTML = gridItems.map((item, index) => {
+        const rankNum = (currentSort === 'stars' || currentSort === 'default') && !searchTerm ? index + 2 : index + 1;
+        const rankBadgeClass = 'bg-slate-800 text-slate-300 border-slate-600';
+        const rankLabel = `#${rankNum}`;
+
+        return `
+          <div class="neon-card glossy-reflection rounded-xl flex flex-col justify-between overflow-hidden relative group">
+            <div class="w-full h-32 bg-brand-black relative overflow-hidden flex items-center justify-center cursor-pointer border-b border-green-500/20 group" onclick="openLightbox('${item.id}')">
+              <div class="absolute top-2.5 left-2.5 z-20">
+                <span class="px-2 py-0.5 rounded text-[11px] font-display tracking-wider border shadow ${rankBadgeClass}">${rankLabel}</span>
+              </div>
+              ${generateThumbnailHTML(item)}
+              <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-green-300 text-xs font-bold gap-1.5 z-10">
+                <i class="fa-solid fa-expand"></i> Vergrößern
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-90 pointer-events-none"></div>
+              <div class="absolute bottom-1.5 left-2.5 flex gap-1 z-10">
+                ${item.trailerUrl ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-950/90 text-red-300 border border-red-500/30"><i class="fa-solid fa-film mr-0.5"></i> Trailer</span>' : ''}
+                ${item.tracks ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-950/90 text-red-300 border border-red-500/30"><i class="fa-solid fa-music mr-0.5"></i> Musik</span>' : ''}
+                ${item.kodiUrl ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-950/90 text-blue-300 border border-blue-500/30">Kodi</span>' : ''}
+                ${item.apkUrl ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-green-950/90 text-green-300 border border-green-500/30">APK</span>' : ''}
+                ${item.htmlUrl || (item.extraLinks && item.extraLinks.length > 0) ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-orange-950/90 text-orange-300 border border-orange-500/30">Web</span>' : ''}
+              </div>
+            </div>
+
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-green-400 font-medium mb-1">
+                  <span class="truncate pr-2"><i class="fa-solid fa-code-merge mr-1 text-[10px]"></i>${esc(item.developer || TEAM_NAME)}</span>
+                  <span class="whitespace-nowrap text-slate-400">${item.version || ''}</span>
+                </div>
+                <h4 class="text-sm font-bold text-white group-hover:text-green-300 transition-colors cursor-pointer line-clamp-1" onclick="openDetailModal('${item.id}')">
+                  ${esc(item.title)}
+                </h4>
+                <p class="text-[11px] text-slate-300 mt-1 line-clamp-2 leading-relaxed">${esc(item.desc)}</p>
+                
+                <div class="flex items-center justify-between mt-2.5 py-1 bg-brand-black/50 px-2.5 rounded-lg border border-green-500/20">
+                  <span class="text-[10px] text-slate-400">Sterne:</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="changeStars('${item.id}', -1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-green-300 flex items-center justify-center text-xs font-bold">-</button>
+                    <span class="text-orange-400 font-bold text-xs"><i class="fa-solid fa-star mr-1"></i>${item.userStars}</span>
+                    <button onclick="changeStars('${item.id}', 1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-green-300 flex items-center justify-center text-xs font-bold">+</button>
+                  </div>
+                </div>
+
+                ${item.tags && item.tags.length > 0 ? `
+                  <div class="flex flex-wrap gap-1 mt-2">
+                    ${item.tags.map(t => `<span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">#${esc(t)}</span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="pt-3 mt-3 border-t border-green-500/15 flex items-center justify-between gap-1">
+                <span class="text-[10px] text-slate-400"><i class="fa-solid fa-download text-green-400 mr-1"></i>${item.downloads}</span>
+                <div class="flex items-center space-x-1">
+                  ${item.trailerUrl ? `<button onclick="openTrailerModal('${item.id}')" title="Trailer abspielen" class="glossy-button p-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs"><i class="fa-solid fa-play"></i></button>` : ''}
+                  ${item.tracks ? `<button onclick="openMusicModal('${item.id}')" title="Musik abspielen" class="glossy-button p-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs"><i class="fa-solid fa-music"></i></button>` : ''}
+                  ${item.kodiUrl ? `<button onclick="triggerDownload('${item.id}', 'kodi')" title="Kodi Addon" class="glossy-button p-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs"><i class="fa-solid fa-cube"></i></button>` : ''}
+                  ${item.apkUrl ? `<button onclick="triggerDownload('${item.id}', 'apk')" title="Android APK" class="glossy-button p-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs"><i class="fa-brands fa-android"></i></button>` : ''}
+                  ${item.htmlUrl ? `<a href="${item.htmlUrl}" target="_blank" onclick="trackClick('${item.id}')" title="Web Version" class="glossy-button p-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs"><i class="fa-solid fa-globe"></i></a>` : ''}
+                  <button onclick="openDetailModal('${item.id}')" title="Details" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"><i class="fa-solid fa-eye"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function generateThumbnailHTML(item) {
+      let sources = [];
+      
+      if (item.id === 'plugin.video.gezkino') {
+        sources = [
+          'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/plugin.video.gezkino/media/icon.png',
+          'https://raw.githubusercontent.com/mr-evil1/kodi-media-repo/refs/heads/main/plugin.video.gezkino/icon.png',
+          'https://raw.githubusercontent.com/Chrisophy/GEZ-KiNO/refs/heads/main/resources/media/icon.png',
+          'https://raw.githubusercontent.com/Chrisophy/GEZ-KiNO/refs/heads/main/icon.png'
+        ];
+      } else {
+        sources = [
+          item.image,
+          item.mediaPng,
+          item.resourcesPng,
+          item.iconJpg,
+          item.mediaJpg,
+          item.resourcesJpg,
+          item.fanartJpg,
+          item.fanartPng,
+          item.generatedImage
+        ];
+      }
+
+      sources = sources.filter(Boolean);
+
+      if (sources.length === 0) {
+        return getFallbackPlaceholder(item);
+      }
+
+      const chainId = 'img_' + Math.random().toString(36).substring(2, 9);
+      window[chainId] = sources;
+      window[chainId + '_idx'] = 0;
+
+      return `<img src="${sources[0]}" alt="${esc(item.title)}" class="w-full h-full object-contain p-1" onerror="
+        window['${chainId}_idx']++;
+        if(window['${chainId}_idx'] < window['${chainId}'].length) {
+          this.src = window['${chainId}'][window['${chainId}_idx']];
+        } else {
+          this.onerror = null;
+          this.src = 'https://placehold.co/600x400/0d0d0d/22c55e?text=KODI+ADDON';
+        }
+      " />`;
+    }
+
+    function getFallbackPlaceholder(item) {
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-neutral-900 to-black flex flex-col items-center justify-center p-3">
+          <div class="w-12 h-12 rounded-xl bg-brand-black/60 border border-green-500/40 flex items-center justify-center mb-1">
+            <i class="fa-solid ${item.tracks ? 'fa-music' : 'fa-cubes'} text-2xl text-green-400"></i>
+          </div>
+          <span class="font-display text-[10px] font-bold tracking-widest text-slate-300 opacity-80 uppercase">${esc(item.title)}</span>
+        </div>
+      `;
+    }
+
+    function openLightbox(id) {
+      const item = projects.find(p => p.id === id);
+      const imgUrl = item ? item.image : '';
+      if (!imgUrl || imgUrl.trim() === '') return;
+      document.getElementById('lightbox-img').src = imgUrl;
+      document.getElementById('modal-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('modal-lightbox').classList.add('hidden');
+    }
+
+    function openTrailerModal(id) {
+      const item = projects.find(p => p.id === id);
+      if (!item || !item.trailerUrl) return;
+      const url = item.trailerUrl, title = item.title;
+      const player = document.getElementById('trailer-video-player');
+      const source = document.getElementById('trailer-video-source');
+      document.getElementById('trailer-title').innerHTML = `<i class="fa-solid fa-film text-red-400"></i> Trailer: ${esc(title)}`;
+      source.src = url;
+      player.load();
+      document.getElementById('modal-trailer').classList.remove('hidden');
+      player.play().catch(e => console.log('Autoplay blockiert:', e));
+    }
+
+    function closeTrailerModal() {
+      const player = document.getElementById('trailer-video-player');
+      player.pause();
+      document.getElementById('trailer-video-source').src = '';
+      document.getElementById('modal-trailer').classList.add('hidden');
+    }
+
+    function incrementDownload(id) {
+      const item = projects.find(p => p.id === id);
+      if (!item) return;
+
+      item.downloads = (item.downloads || 0) + 1;
+
+      let storedDownloads = JSON.parse(localStorage.getItem('IT_POSSIBLE_USER_DOWNLOADS') || '{}');
+      storedDownloads[id] = item.downloads;
+      localStorage.setItem('IT_POSSIBLE_USER_DOWNLOADS', JSON.stringify(storedDownloads));
+
+      renderToplist();
+      updateStats();
+    }
+
+    function trackClick(id) {
+      incrementDownload(id);
+    }
+
+    let dlInterval = null;
+    function triggerDownload(id, type) {
+      const item = projects.find(p => p.id === id);
+      const url = item ? (type === 'kodi' ? item.kodiUrl : item.apkUrl) : '';
+      const label = type === 'kodi' ? 'Kodi ZIP' : 'Android APK';
+      if (!item || !url) return;
+      
+      incrementDownload(id);
+
+      document.getElementById('dl-title').innerText = `${item.title} (${label})`;
+      const directBtn = document.getElementById('dl-direct-btn');
+      directBtn.classList.add('hidden');
+      directBtn.href = url;
+
+      let count = 3;
+      document.getElementById('dl-countdown').innerText = count;
+      document.getElementById('modal-download').classList.remove('hidden');
+
+      if (dlInterval) clearInterval(dlInterval);
+      dlInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          document.getElementById('dl-countdown').innerText = count;
+        } else {
+          clearInterval(dlInterval);
+          document.getElementById('dl-countdown').innerText = "BEREIT!";
+          directBtn.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function closeDlModal() {
+      if (dlInterval) clearInterval(dlInterval);
+      document.getElementById('modal-download').classList.add('hidden');
+    }
+
+    function openDetailModal(id) {
+      const item = projects.find(p => p.id === id);
+      if (!item) return;
+
+      let extraLinksHTML = '';
+      if (item.extraLinks && item.extraLinks.length > 0) {
+        extraLinksHTML = `
+          <div class="pt-3 border-t border-green-500/20">
+            <span class="text-[10px] text-green-300 uppercase tracking-wider block mb-2 font-bold"><i class="fa-solid fa-link mr-1"></i> Zusätzliche Gadgets & Scraper Repos:</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.extraLinks.map(link => `
+                <a href="${link.url}" target="_blank" onclick="trackClick('${item.id}')" class="glossy-button flex items-center space-x-2 p-2 rounded-lg bg-brand-black border border-green-500/30 text-xs text-slate-200 hover:text-green-300 hover:border-green-400">
+                  <i class="fa-solid ${link.icon || 'fa-external-link-alt'} text-green-400"></i>
+                  <span class="truncate">${link.label}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="space-y-3">
+          <div class="w-full h-44 rounded-lg overflow-hidden border border-green-500/30 relative flex items-center justify-center bg-brand-black cursor-pointer group" onclick="openLightbox('${item.id}')">
+            ${generateThumbnailHTML(item)}
+            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-green-300 text-xs font-bold gap-1.5 z-10">
+              <i class="fa-solid fa-expand"></i> Im Vollbild anzeigen
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-green-500/20 pb-2.5">
+            <div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-300 border border-green-400/40">Entwickler: ${esc(item.developer || TEAM_NAME)}</span>
+              <h2 class="text-base sm:text-lg font-bold text-white mt-1">${esc(item.title)}</h2>
+            </div>
+            <div class="text-right text-[11px] text-slate-400">
+              <div>Version: <strong class="text-white">${item.version || 'v1.0'}</strong></div>
+              <div>Datum: <strong class="text-white">${item.date || '2026'}</strong></div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed bg-brand-black/60 p-3 rounded-xl border border-green-500/20">${esc(item.desc)}</p>
+          
+          ${extraLinksHTML}
+
+          ${item.tags && item.tags.length > 0 ? `<div class="flex flex-wrap gap-1">${item.tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-green-950/60 text-green-300 border border-green-500/30">#${esc(t)}</span>`).join('')}</div>` : ''}
+          
+          <div class="pt-2">
+            <span class="text-[10px] text-slate-400 uppercase tracking-wider block mb-2">Verfügbare Mirrors & Plattformen:</span>
+            <div class="flex flex-wrap gap-2">
+              ${item.trailerUrl ? `<button onclick="openTrailerModal('${item.id}')" class="glossy-button px-3 py-2 bg-red-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Trailer abspielen</button>` : ''}
+              ${item.tracks ? `<button onclick="openMusicModal('${item.id}')" class="glossy-button px-3 py-2 bg-red-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-music"></i> Playlist abspielen</button>` : ''}
+              ${item.kodiUrl ? `<button onclick="triggerDownload('${item.id}', 'kodi')" class="glossy-button px-3 py-2 bg-blue-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-cube"></i> Kodi Addon</button>` : ''}
+              ${item.apkUrl ? `<button onclick="triggerDownload('${item.id}', 'apk')" class="glossy-button px-3 py-2 bg-green-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5"><i class="fa-brands fa-android"></i> Android APK</button>` : ''}
+              ${item.htmlUrl ? `<a href="${item.htmlUrl}" target="_blank" onclick="trackClick('${item.id}')" class="glossy-button px-3 py-2 bg-orange-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-globe"></i> HTML Web-Link</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-detail').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('modal-detail').classList.add('hidden');
+    }
+
+    let musicTracks = [];
+    let musicIndex = 0;
+    let musicItemId = null;
+
+    function openMusicModal(id) {
+      const item = projects.find(p => p.id === id);
+      if (!item || !item.tracks || item.tracks.length === 0) return;
+      musicItemId = id;
+      musicTracks = item.tracks;
+      document.getElementById('music-title').innerText = item.title;
+      document.getElementById('modal-music').classList.remove('hidden');
+      playTrack(0);
+    }
+
+    function renderMusicList() {
+      document.getElementById('music-list').innerHTML = musicTracks.map((t, i) => `
+        <div class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer ${i === musicIndex ? 'border-green-400 bg-green-500/15' : 'border-white/10 bg-white/5'}" onclick="playTrack(${i})">
+          <span class="w-6 text-center text-[11px] ${i === musicIndex ? 'text-green-300' : 'text-slate-400'}">${i === musicIndex ? '<i class="fa-solid fa-volume-high"></i>' : i + 1}</span>
+          <span class="flex-1 text-xs text-white truncate">${esc(t.title)}</span>
+          <a href="${esc(t.url)}" download target="_blank" rel="noopener" title="MP3 herunterladen" onclick="event.stopPropagation(); incrementDownload('${musicItemId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-orange-600 text-slate-300 hover:text-white text-xs"><i class="fa-solid fa-download"></i></a>
+        </div>
+      `).join('');
+    }
+
+    function playTrack(i) {
+      if (i < 0 || i >= musicTracks.length) return;
+      musicIndex = i;
+      const player = document.getElementById('music-player');
+      player.src = musicTracks[i].url;
+      player.play().catch(e => console.log('Autoplay blockiert:', e));
+      document.getElementById('music-now').innerText = musicTracks[i].title;
+      renderMusicList();
+    }
+
+    function closeMusicModal() {
+      const player = document.getElementById('music-player');
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      document.getElementById('modal-music').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto glossy-reflection px-3 py-2 rounded-lg border border-green-400 bg-brand-card text-white text-xs font-bold shadow-[0_0_15px_rgba(34, 197, 94,0.4)] flex items-center space-x-2`;
+      toast.innerHTML = '<i class="fa-solid fa-circle-check text-green-400 text-sm"></i>';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      toast.appendChild(span);
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+  </script>
 </body>
 </html>
